@@ -1,0 +1,302 @@
+
+<app-header />
+
+<main class="pagina-profesionales">
+
+  <!-- PRESENTACIÓN -->
+
+  <section class="presentacion">
+
+    <div class="contenido-presentacion">
+
+      <span class="etiqueta-presentacion">
+        TALENTO LOCAL
+      </span>
+
+      <h1>Encuentra al profesional que necesitas</h1>
+
+      <p>
+        Conecta con profesionales locales y encuentra
+        soluciones para tu hogar.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section class="contenedor-profesionales">
+
+    <!-- PANEL DE FILTROS -->
+
+    <div class="panel-filtros">
+
+      <div class="row g-3 align-items-end">
+
+        <!-- BUSCADOR REUTILIZABLE -->
+
+        <div class="col-md-7">
+
+          <label class="form-label">
+            Buscar profesional
+          </label>
+
+          <app-search-bar
+            placeholder="Nombre, oficio o ubicación..."
+            (searchText)="search($event)"
+          />
+
+        </div>
+
+
+        <!-- FILTRO POR OFICIO -->
+
+        <div class="col-md-5">
+
+          <label
+            for="filtroOficio"
+            class="form-label">
+
+            Oficio
+
+          </label>
+
+          <select
+            id="filtroOficio"
+            class="form-select"
+            [ngModel]="oficioSeleccionado()"
+            (ngModelChange)="oficioSeleccionado.set($event)">
+
+            <option [ngValue]="null">
+              Todos los oficios
+            </option>
+
+            @for (oficio of oficios(); track oficio.id) {
+
+              <option [ngValue]="oficio.id">
+
+                {{ oficio.nombre }}
+
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+
+        <!-- FILTRO DE DISPONIBILIDAD -->
+
+        <div class="col-12">
+
+          <div class="form-check">
+
+            <input
+              id="soloDisponibles"
+              type="checkbox"
+              class="form-check-input"
+              [ngModel]="soloDisponibles()"
+              (ngModelChange)="soloDisponibles.set($event)"
+            />
+
+            <label
+              for="soloDisponibles"
+              class="form-check-label">
+
+              Mostrar solo profesionales disponibles
+
+            </label>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ENCABEZADO DEL CATÁLOGO -->
+
+    <div class="encabezado-listado">
+
+      <h2>Nuestros profesionales</h2>
+
+      @if (!cargando() && !error()) {
+
+        <span>
+
+          {{ profesionalesFiltrados().length }}
+          profesionales
+
+        </span>
+
+      }
+
+    </div>
+
+
+    <!-- ESTADO DE CARGA -->
+
+    @if (cargando()) {
+
+      <div class="mensaje-estado">
+
+        <i class="fa-solid fa-spinner fa-spin"></i>
+
+        <p>Cargando profesionales...</p>
+
+      </div>
+
+    } @else if (error()) {
+
+      <!-- MENSAJE DE ERROR -->
+
+      <div class="mensaje-estado">
+
+        <i class="fa-solid fa-circle-exclamation"></i>
+
+        <p>{{ error() }}</p>
+
+      </div>
+
+    } @else {
+
+      <!-- CATÁLOGO DE PROFESIONALES -->
+
+      <div class="grid-profesionales">
+
+        @for (profesional of profesionalesFiltrados(); track profesional.id) {
+
+          <!-- COMPONENTE INFOCARD REUTILIZABLE -->
+
+          <app-info-card
+            class="tarjeta-profesional"
+            [titulo]="profesional.nombre + ' ' + profesional.apellido"
+            [etiqueta]="profesional.oficioNombre">
+
+
+            <!-- FOTO DE PERFIL -->
+
+            <div class="contenedor-avatar">
+
+              @if (profesional.imagenPerfil) {
+
+                <img
+                  [src]="profesional.imagenPerfil"
+                  [alt]="profesional.nombre"
+                  class="avatar-profesional"
+                />
+
+              } @else {
+
+                <div class="avatar-placeholder">
+
+                  <i class="fa-solid fa-user"></i>
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- DISPONIBILIDAD -->
+
+            <span
+              class="disponibilidad"
+              [class.disponible]="profesional.disponibilidad === true"
+              [class.no-disponible]="profesional.disponibilidad !== true">
+
+              <i class="fa-solid fa-circle"></i>
+
+              {{ profesional.disponibilidad === true
+                ? 'Disponible'
+                : profesional.disponibilidad === false
+                  ? 'No disponible'
+                  : 'Sin especificar' }}
+
+            </span>
+
+
+            <!-- DATOS DEL PROFESIONAL -->
+
+            <div class="datos-profesional">
+
+              <p>
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                {{ profesional.ubicacion }}
+
+              </p>
+
+              <p>
+
+                <i class="fa-solid fa-briefcase"></i>
+
+                @if (profesional.aniosExperiencia != null) {
+
+                  {{ profesional.aniosExperiencia }}
+                  años de experiencia
+
+                } @else {
+
+                  Experiencia no especificada
+
+                }
+
+              </p>
+
+            </div>
+
+
+            <!-- DESCRIPCIÓN PROFESIONAL -->
+
+            <p class="descripcion-profesional">
+
+              {{ profesional.descripcionProfesional
+                || 'Profesional de OficioConecta.' }}
+
+            </p>
+
+
+            <!-- VER PROFESIONAL -->
+
+            <a
+              class="btn boton-profesional"
+              [routerLink]="['/profesionales', profesional.id]">
+
+              Ver profesional
+
+              <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+          </app-info-card>
+
+        } @empty {
+
+          <!-- SIN RESULTADOS -->
+
+          <div class="mensaje-estado sin-resultados">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <h4>No se encontraron profesionales</h4>
+
+            <p>Intenta utilizar otros filtros de búsqueda.</p>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+
+</main>
+

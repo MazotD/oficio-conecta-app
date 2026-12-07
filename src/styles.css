@@ -1,0 +1,56 @@
+/* You can add global styles to this file, and also import other style files */
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+:root {
+  --color-crema: #efe2cf;
+  --color-cafe: #4a2c1d;
+  --color-mostaza: #e0a526;
+  --color-fondo: #faf7f2;
+  --color-blanco: #ffffff;
+  --color-texto-secundario: #6b625a;
+  --color-borde: #ddd1c3;
+  --color-mostaza-hover: #c78e19;
+  --ancho-contenido: 80rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-cafe);
+  font-family: Inter, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-mostaza-hover);
+  outline-offset: 3px;
+}
+
+app-service-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  align-self: stretch;
+}

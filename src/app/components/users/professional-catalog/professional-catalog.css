@@ -1,0 +1,440 @@
+
+/* CONTENEDOR GENERAL */
+
+:host {
+  display: block;
+}
+
+.pagina-profesionales {
+  min-height: 100dvh;
+  background: var(--color-crema);
+  color: var(--color-cafe);
+}
+
+
+/* =========================
+   PRESENTACIÓN
+   ========================= */
+
+.presentacion {
+  background: var(--color-cafe);
+  color: var(--color-blanco);
+
+  padding: 3.5rem 1.5rem 4.5rem;
+}
+
+.contenido-presentacion {
+  max-width: var(--ancho-contenido);
+  margin-inline: auto;
+}
+
+.etiqueta-presentacion {
+  color: var(--color-mostaza);
+
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.presentacion h1 {
+  max-width: 750px;
+
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  font-weight: 750;
+
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+
+  margin: 1rem 0;
+}
+
+.presentacion p {
+  color: rgb(255 255 255 / 75%);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+
+/* CONTENEDOR DEL CATÁLOGO */
+
+.contenedor-profesionales {
+  width: calc(100% - 3rem);
+  max-width: var(--ancho-contenido);
+
+  margin-inline: auto;
+  padding-bottom: 3rem;
+}
+
+
+/* =========================
+   FILTROS
+   ========================= */
+
+.panel-filtros {
+  position: relative;
+
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: 0.85rem;
+
+  padding: 1.5rem;
+  margin-top: -2rem;
+
+  box-shadow: 0 5px 15px rgb(74 44 29 / 8%);
+}
+
+.panel-filtros app-search-bar {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+.panel-filtros .form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.panel-filtros .form-select {
+  min-height: 44px;
+
+  border-color: var(--color-borde);
+  color: var(--color-cafe);
+}
+
+.panel-filtros .form-select:focus {
+  border-color: var(--color-mostaza);
+  box-shadow: 0 0 0 3px rgb(74 44 29 / 8%);
+}
+
+.form-check-input:checked {
+  background-color: var(--color-cafe);
+  border-color: var(--color-cafe);
+}
+
+.form-check-label {
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+}
+
+
+/* =========================
+   ENCABEZADO DEL LISTADO
+   ========================= */
+
+.encabezado-listado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 0.75rem;
+
+  margin: 2.5rem 0 1.5rem;
+}
+
+.encabezado-listado h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.encabezado-listado span {
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+}
+
+
+/* =========================
+   GRID DE PROFESIONALES
+   ========================= */
+
+.grid-profesionales {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+
+/* TARJETA INFOCARD */
+
+.tarjeta-profesional {
+  min-width: 0;
+
+  border-radius: 0.8rem;
+
+  box-shadow: 0 3px 10px rgb(74 44 29 / 5%);
+
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.tarjeta-profesional:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 8px 20px rgb(74 44 29 / 12%);
+}
+
+
+/* =========================
+   FOTO DE PERFIL
+   ========================= */
+
+.contenedor-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(
+    120deg,
+    var(--color-crema),
+    #e3cda6
+  );
+
+  border-radius: 0.65rem;
+
+  padding: 1.25rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.avatar-profesional,
+.avatar-placeholder {
+  width: 100px;
+  height: 100px;
+
+  border: 4px solid var(--color-blanco);
+  border-radius: 50%;
+
+  box-shadow: 0 2px 8px rgb(74 44 29 / 12%);
+}
+
+.avatar-profesional {
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-blanco);
+  color: var(--color-cafe);
+
+  font-size: 2.2rem;
+}
+
+
+/* =========================
+   DISPONIBILIDAD
+   ========================= */
+
+.disponibilidad {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+
+  border-radius: 0.35rem;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.disponibilidad i {
+  font-size: 0.5rem;
+}
+
+.disponible {
+  background: #e5f3e9;
+  color: #287344;
+}
+
+.no-disponible {
+  background: #f5ece3;
+  color: #94603b;
+}
+
+
+/* =========================
+   DATOS DEL PROFESIONAL
+   ========================= */
+
+.datos-profesional {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.65rem;
+
+  padding-top: 1rem;
+  margin-top: 1rem;
+
+  border-top: 1px solid var(--color-borde);
+}
+
+.datos-profesional p {
+  display: flex;
+  align-items: center;
+
+  gap: 0.65rem;
+
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+
+  margin: 0;
+}
+
+.datos-profesional i {
+  width: 18px;
+  flex-shrink: 0;
+
+  text-align: center;
+  color: var(--color-cafe);
+}
+
+
+/* DESCRIPCIÓN */
+
+.descripcion-profesional {
+  color: var(--color-texto-secundario);
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  margin: 1rem 0 1.5rem;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   BOTÓN VER PROFESIONAL
+   ========================= */
+
+.boton-profesional {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 0.65rem;
+
+  width: 100%;
+  min-height: 44px;
+
+  margin-top: auto;
+
+  background: var(--color-mostaza);
+  border: 1px solid var(--color-mostaza);
+  border-radius: 0.5rem;
+
+  color: var(--color-cafe);
+
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  transition: background 0.2s ease;
+}
+
+.boton-profesional:hover {
+  background: var(--color-mostaza-hover);
+  border-color: var(--color-mostaza-hover);
+
+  color: var(--color-cafe);
+}
+
+
+/* =========================
+   MENSAJES DE ESTADO
+   ========================= */
+
+.mensaje-estado {
+  background: var(--color-blanco);
+
+  border: 1px solid var(--color-borde);
+  border-radius: 0.75rem;
+
+  padding: 3rem 1rem;
+
+  text-align: center;
+  color: var(--color-texto-secundario);
+}
+
+.mensaje-estado i {
+  color: var(--color-cafe);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.mensaje-estado h4 {
+  color: var(--color-cafe);
+  font-weight: 600;
+}
+
+.mensaje-estado p {
+  margin: 0;
+}
+
+.sin-resultados {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================
+   DISEÑO RESPONSIVE
+   ========================= */
+
+@media (max-width: 1000px) {
+
+  .grid-profesionales {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .grid-profesionales {
+    grid-template-columns: 1fr;
+  }
+
+  .contenedor-profesionales {
+    width: calc(100% - 2rem);
+  }
+
+  .presentacion {
+    padding: 2.5rem 1rem 3.5rem;
+  }
+
+  .panel-filtros {
+    padding: 1rem;
+  }
+
+  .encabezado-listado h2 {
+    font-size: 1.4rem;
+  }
+
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tarjeta-profesional,
+  .boton-profesional {
+    transition: none;
+  }
+
+  .tarjeta-profesional:hover {
+    transform: none;
+  }
+
+}

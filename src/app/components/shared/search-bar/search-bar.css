@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+}
+
+.buscador {
+  width: 100%;
+}
+
+.buscador .form-control {
+  min-height: 44px;
+  border-color: var(--color-borde);
+  font-size: 0.9rem;
+  color: var(--color-cafe);
+}
+
+.buscador .form-control:focus {
+  border-color: var(--color-mostaza-hover);
+  box-shadow: none;
+}
+
+.icono-buscar,
+.boton-limpiar {
+  background: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  color: var(--color-cafe);
+}
+
+.boton-limpiar:hover {
+  background: var(--color-crema);
+  color: var(--color-cafe);
+  border-color: var(--color-borde);
+}
+
+@media (max-width: 768px) {
+  :host {
+    max-width: 100%;
+  }
+}

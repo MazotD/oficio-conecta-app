@@ -1,0 +1,136 @@
+<section aria-labelledby="gestion">
+  <header class="encabezado">
+    <div>
+      <h1 id="gestion">Gestión de reseñas</h1>
+      <p>Administra las opiniones y calificaciones de los servicios realizados.</p>
+    </div>
+    <button class="principal" #nuevo (click)="abrir(nuevo)"
+      [disabled]="cargando() || errorCarga() || operacion() || !disponibles().length">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i> Nueva reseña
+    </button>
+  </header>
+
+  @if (cargando()) {
+    <p role="status">Cargando información…</p>
+  } @else if (errorCarga()) {
+    <p role="alert">{{ errorCarga() }} <button (click)="cargar()">Reintentar</button></p>
+  } @else {
+    @if (!disponibles().length) {
+      <p class="aviso">No hay solicitudes completadas disponibles para reseñar.</p>
+    }
+    @if (mensaje() || operacion()) { <p class="aviso" role="status">{{ operacion() || mensaje() }}</p> }
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    <div class="panel">
+      <div class="herramientas">
+        <app-search-bar placeholder="Buscar usuario, servicio o reseña…" (searchText)="busqueda.set($event)" />
+        <label>Calificación
+          <select #puntos (change)="filtro.set(puntos.value)">
+            <option value="">Todas</option>
+            @for (opcion of opciones; track opcion; let i = $index) {
+              <option [value]="i + 1">{{ i + 1 }} de 5</option>
+            }
+          </select>
+        </label>
+      </div>
+      <div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla de reseñas">
+        <table>
+          <caption class="visually-hidden">Reseñas de servicios realizados</caption>
+          <thead><tr>
+            <th>Usuario</th><th>Servicio</th><th>Profesional</th><th>Título</th>
+            <th>Calificación</th><th>Recomendación</th><th>Fecha de publicación</th><th>Acciones</th>
+          </tr></thead>
+          <tbody>
+            @for (fila of visibles(); track fila.resena.id) {
+              <tr>
+                <td>{{ fila.solicitud?.autor ?? 'Desconocido' }}</td>
+                <td>{{ fila.solicitud?.servicio ?? 'Desconocido' }}</td>
+                <td>{{ fila.solicitud?.profesional ?? 'Desconocido' }}</td>
+                <td>
+                  <details><summary>{{ fila.resena.titulo }}</summary><p>{{ fila.resena.comentario }}</p></details>
+                  @if (fila.problema) { <small class="error">{{ fila.problema }}</small> }
+                </td>
+                <td><span class="estrellas" aria-hidden="true">@for (o of opciones; track o; let i = $index) {<i [class]="i < fila.resena.calificacion ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>}</span> {{ fila.resena.calificacion }}/5</td>
+                <td>{{ fila.resena.recomienda ? 'Sí' : 'No' }}</td>
+                <td>{{ fila.resena.fechaPublicacion }}</td>
+                <td><div class="acciones">
+                  <button #editar [disabled]="operacion() || fila.resena.id == null" (click)="abrir(editar, fila.resena)"
+                    [attr.aria-label]="'Editar ' + fila.resena.titulo"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+                  <button class="eliminar" [disabled]="operacion() || fila.resena.id == null" (click)="eliminar(fila.resena)"
+                    [attr.aria-label]="'Eliminar ' + fila.resena.titulo"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+                </div></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="8">{{ filas().length ? 'No se encontraron coincidencias.' : 'Todavía no hay reseñas registradas.' }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="contador" role="status">Reseñas visibles: {{ visibles().length }}</p>
+    </div>
+  }
+</section>
+
+<div class="modal" #ventana tabindex="-1" aria-labelledby="titulo-modal" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <form class="modal-content" [formGroup]="formulario" (ngSubmit)="guardar()">
+      <div class="modal-header"><h2 class="modal-title" id="titulo-modal">{{ original() ? 'Editar reseña' : 'Nueva reseña' }}</h2></div>
+      <div class="modal-body">
+        <fieldset [disabled]="!!operacion()" class="campos">
+          @if (original(); as resena) {
+            <p>Solicitud asociada <strong>#{{ resena.solicitudId }}</strong></p>
+          } @else {
+            <label for="solicitud">Solicitud completada</label>
+            <select id="solicitud" formControlName="solicitudId" aria-describedby="error-solicitud">
+              <option value="">Seleccione una solicitud</option>
+              @for (s of disponibles(); track s.id) {
+                <option [value]="s.id">#{{ s.id }} · {{ s.servicio }} · {{ s.autor }}</option>
+              }
+            </select>
+          }
+          <div id="error-solicitud" class="error" aria-live="polite">
+            @if (formulario.controls.solicitudId.touched && formulario.controls.solicitudId.invalid) { Seleccione una solicitud completada. }
+          </div>
+          @if (seleccion; as s) {
+            <dl><dt>Usuario</dt><dd>{{ s.autor }}</dd><dt>Servicio</dt><dd>{{ s.servicio }}</dd>
+              <dt>Profesional</dt><dd>{{ s.profesional }}</dd><dt>Fecha del servicio</dt><dd>{{ s.fechaServicio }}</dd></dl>
+          }
+
+          <label for="titulo-resena">Título de la reseña</label>
+          <input id="titulo-resena" formControlName="titulo" maxlength="80" aria-describedby="error-titulo">
+          <div id="error-titulo" class="error" aria-live="polite">
+            @if (formulario.controls.titulo.touched && formulario.controls.titulo.invalid) { Escriba un título de 5 a 80 caracteres. }
+          </div>
+
+          <fieldset class="puntuacion">
+            <legend>Calificación</legend>
+            <div class="radios">
+              @for (opcion of opciones; track opcion; let i = $index) {
+                <label [title]="opcion">
+                  <input type="radio" name="calificacion" formControlName="calificacion" [value]="i + 1"
+                    [attr.aria-label]="(i + 1) + ' de 5: ' + opcion" aria-describedby="error-estrellas">
+                  <i aria-hidden="true" [class]="formulario.controls.calificacion.value > i ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>
+                </label>
+              }
+            </div>
+            @if (formulario.controls.calificacion.value; as nota) { <span>{{ nota }}/5 · {{ opciones[nota - 1] }}</span> }
+            <div class="error" id="error-estrellas" aria-live="polite">
+              @if (formulario.controls.calificacion.touched && formulario.controls.calificacion.invalid) { Seleccione una calificación de 1 a 5 estrellas. }
+            </div>
+          </fieldset>
+
+          <label for="comentario">Comentario</label>
+          <textarea id="comentario" formControlName="comentario" rows="3" maxlength="500" aria-describedby="error-comentario"></textarea>
+          <div class="error" id="error-comentario" aria-live="polite">
+            @if (formulario.controls.comentario.touched && formulario.controls.comentario.invalid) { Escriba un comentario de 10 a 500 caracteres. }
+          </div>
+          <label class="check"><input type="checkbox" formControlName="recomienda"> Recomienda el servicio</label>
+        </fieldset>
+        @if (errorFormulario()) { <p class="error" role="alert">{{ errorFormulario() }}</p> }
+      </div>
+      <div class="modal-footer">
+        <button type="button" [disabled]="operacion()" (click)="cerrar()">Cancelar</button>
+        <button class="principal" type="submit" [disabled]="operacion()">{{ operacion() || (original() ? 'Actualizar reseña' : 'Guardar reseña') }}</button>
+      </div>
+    </form>
+  </div>
+</div>

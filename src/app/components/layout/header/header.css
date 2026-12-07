@@ -1,0 +1,316 @@
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+
+/* BARRA SUPERIOR */
+
+.barra-superior {
+  background: var(--color-blanco);
+  border-bottom: 1px solid var(--color-borde);
+  box-shadow: 0 2px 8px rgb(74 44 29 / 5%);
+}
+
+.barra-contenido {
+  width: calc(100% - 2rem);
+  max-width: var(--ancho-contenido);
+  min-height: 5rem;
+
+  margin-inline: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: clamp(1rem, 2.3vw, 2rem);
+}
+
+
+/* MARCA */
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+
+  gap: 0.65rem;
+
+  color: var(--color-cafe);
+  font-size: 1.45rem;
+  font-weight: 700;
+
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+
+.marca img {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+
+/* NAVEGACIÓN */
+
+.navegacion {
+  display: flex;
+  align-items: center;
+
+  gap: clamp(1rem, 2.2vw, 2rem);
+
+  color: var(--color-texto-secundario);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.navegacion a {
+  min-height: 5rem;
+
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+
+  white-space: nowrap;
+
+  color: var(--color-texto-secundario);
+  text-decoration: none;
+
+  transition: color 150ms ease;
+}
+
+.navegacion a:hover,
+.navegacion .enlace-activo {
+  color: var(--color-cafe);
+}
+
+.navegacion .enlace-activo::after {
+  content: '';
+
+  position: absolute;
+  right: 0;
+  bottom: 1.15rem;
+  left: 0;
+
+  height: 3px;
+  border-radius: 2px;
+
+  background: var(--color-mostaza);
+}
+
+
+/* ACCIONES */
+
+.acciones {
+  display: flex;
+  align-items: center;
+
+  gap: 0.7rem;
+}
+
+.acciones button,
+.acciones a {
+  min-height: 2.8rem;
+
+  border-radius: 0.55rem;
+
+  font-size: 0.9rem;
+  font-weight: 650;
+
+  white-space: nowrap;
+}
+
+.acciones button i,
+.acciones a i {
+  margin-right: 0.4rem;
+}
+
+
+/* INICIAR SESIÓN Y MI PERFIL */
+
+.acciones .boton-sesion {
+  --mat-button-filled-container-color:
+    var(--color-mostaza);
+
+  --mat-button-filled-label-text-color:
+    var(--color-cafe);
+
+  --mat-button-filled-container-shape: 0.55rem;
+
+  text-decoration: none;
+}
+
+
+/* ADMINISTRACIÓN Y CERRAR SESIÓN */
+
+.acciones .boton-administracion,
+.acciones .boton-salir {
+  --mat-button-outlined-outline-color:
+    var(--color-cafe);
+
+  --mat-button-outlined-label-text-color:
+    var(--color-cafe);
+
+  --mat-button-outlined-container-shape: 0.55rem;
+
+  background-color: var(--color-blanco);
+
+  text-decoration: none;
+}
+
+
+/* ANIMACIONES DE BOTONES */
+
+.boton-administracion,
+.boton-sesion,
+.boton-salir {
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+
+  cursor: pointer;
+}
+
+.boton-administracion:hover,
+.boton-sesion:hover,
+.boton-salir:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 4px 8px rgb(74 44 29 / 12%);
+}
+
+.boton-administracion:active,
+.boton-sesion:active,
+.boton-salir:active {
+  transform: translateY(0);
+
+  box-shadow: none;
+}
+
+
+/* MENÚ MÓVIL */
+
+.boton-menu {
+  display: none;
+
+  color: var(--color-cafe);
+}
+
+.menu-movil-contenido {
+  display: none;
+}
+
+
+/* AJUSTES PARA PANTALLAS INTERMEDIAS */
+
+@media (max-width: 1450px) {
+
+  .barra-contenido {
+    gap: 1rem;
+  }
+
+  .navegacion {
+    gap: 1rem;
+    font-size: 0.88rem;
+  }
+
+  .acciones {
+    gap: 0.45rem;
+  }
+
+  .acciones button,
+  .acciones a {
+    padding-inline: 0.7rem;
+    font-size: 0.82rem;
+  }
+
+}
+
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 1280px) {
+
+  .barra-contenido {
+    min-height: 4.6rem;
+  }
+
+  .navegacion-escritorio,
+  .acciones-escritorio {
+    display: none;
+  }
+
+  .boton-menu {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .menu-movil-contenido:not([hidden]) {
+    width: calc(100% - 2rem);
+    max-width: var(--ancho-contenido);
+
+    margin-inline: auto;
+    padding: 0.4rem 0 1rem;
+
+    display: grid;
+    gap: 0.75rem;
+
+    border-top: 1px solid var(--color-borde);
+  }
+
+  .navegacion-movil {
+    align-items: stretch;
+    flex-direction: column;
+
+    gap: 0;
+  }
+
+  .navegacion-movil a {
+    min-height: 2.9rem;
+  }
+
+  .navegacion-movil .enlace-activo::after {
+    right: auto;
+    bottom: 0.35rem;
+    width: 2.2rem;
+  }
+
+  .acciones-movil {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .acciones-movil button,
+  .acciones-movil a {
+    min-height: 2.9rem;
+  }
+
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .navegacion a,
+  .boton-administracion,
+  .boton-sesion,
+  .boton-salir {
+    transition: none;
+  }
+
+  .boton-administracion:hover,
+  .boton-sesion:hover,
+  .boton-salir:hover {
+    transform: none;
+  }
+
+}
+
+
+/* ENLACES PENDIENTES DE IMPLEMENTAR */
+
+a[aria-disabled="true"] {
+  cursor: default;
+}

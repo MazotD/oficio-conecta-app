@@ -1,0 +1,209 @@
+
+<main class="pagina-registro">
+
+  <!-- PANEL IZQUIERDO -->
+
+  <section class="panel-presentacion">
+
+    <a routerLink="/login" class="boton-regresar">
+
+      <i class="fa-solid fa-arrow-left"
+         aria-hidden="true"></i>
+
+      Volver al inicio de sesión
+
+    </a>
+
+
+    <div class="contenido-presentacion">
+
+      <!-- MARCA -->
+
+      <div class="marca-registro">
+
+        <img
+          src="/images/logo.svg"
+          alt=""
+          width="50"
+          height="50"
+        />
+
+        <span>OficioConecta</span>
+
+      </div>
+
+
+      <!-- PRESENTACIÓN -->
+
+      <h2>
+        Tu próximo paso comienza aquí.
+      </h2>
+
+      <p class="descripcion-presentacion">
+        Encuentra soluciones para tu hogar o conecta
+        con nuevos clientes ofreciendo tus servicios.
+      </p>
+
+      <img
+        class="imagen-presentacion"
+        src="/images/hero-oficios.svg"
+        alt="Profesionales de oficios locales"
+      />
+
+
+      <!-- BENEFICIOS -->
+
+      <div class="beneficios">
+
+        <div class="beneficio">
+
+          <i class="fa-solid fa-circle-check"></i>
+
+          <span>Encuentra profesionales locales.</span>
+
+        </div>
+
+        <div class="beneficio">
+
+          <i class="fa-solid fa-circle-check"></i>
+
+          <span>Ofrece tus propios servicios.</span>
+
+        </div>
+
+        <div class="beneficio">
+
+          <i class="fa-solid fa-circle-check"></i>
+
+          <span>Conecta con tu comunidad.</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <p class="frase-inferior">
+      Tu hogar, en buenas manos.
+    </p>
+
+  </section>
+
+
+  <!-- PANEL DERECHO -->
+
+  <section class="panel-formulario">
+
+    <div class="contenedor-registro">
+
+      <!-- ENCABEZADO -->
+
+      <div class="encabezado-registro">
+
+        <span class="etiqueta-registro">
+          ÚNETE A NOSOTROS
+        </span>
+
+        <h1>Crea tu cuenta</h1>
+
+        <p>
+          Completa tus datos para formar parte de
+          la comunidad de OficioConecta.
+        </p>
+
+      </div>
+
+
+      <!-- TARJETA DEL FORMULARIO -->
+
+      <section class="tarjeta-registro">
+
+        @if (cargando()) {
+
+          <div class="mensaje-carga">
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            <p>Cargando formulario...</p>
+
+          </div>
+
+        } @else {
+
+          <!-- FORMULARIO REUTILIZABLE -->
+
+          <app-user-form
+            [oficios]="oficios()"
+            modo="registro"
+            (saveUser)="save($event)"
+          />
+
+
+          <!-- MENSAJE DE ERROR -->
+
+          @if (mensajeError()) {
+
+            <div class="mensaje-error" role="alert">
+
+              <i class="fa-solid fa-circle-exclamation"></i>
+
+              <span>{{ mensajeError() }}</span>
+
+            </div>
+
+          }
+
+
+          <!-- BOTÓN CREAR CUENTA -->
+
+          <div class="acciones-registro">
+
+            <button
+              type="submit"
+              form="userForm"
+              class="btn boton-registro"
+              [disabled]="guardando()">
+
+              @if (guardando()) {
+
+                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                Registrando...
+
+              } @else {
+
+                Crear mi cuenta
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+              }
+
+            </button>
+
+          </div>
+
+
+          <!-- ENLACE INICIAR SESIÓN -->
+
+          <div class="seccion-login">
+
+            <p>
+              ¿Ya tienes una cuenta?
+
+              <a routerLink="/login">
+                Inicia sesión
+              </a>
+            </p>
+
+          </div>
+
+        }
+
+      </section>
+
+    </div>
+
+  </section>
+
+</main>
+

@@ -1,0 +1,282 @@
+
+/* CONTENEDOR GENERAL */
+
+:host {
+    display: block;
+    min-height: 100vh;
+    background: var(--color-fondo);
+}
+
+.catalogo {
+    width: calc(100% - 2rem);
+    margin-inline: auto;
+
+    padding: 1rem 0 clamp(2rem, 5vw, 4rem);
+
+    color: var(--color-cafe);
+}
+
+
+/* ALINEACIÓN DEL CONTENIDO */
+
+.catalogo > :not(.encabezado) {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+}
+
+
+/* =========================
+   ENCABEZADO
+   ========================= */
+
+.encabezado {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: clamp(15rem, 22vw, 20rem);
+
+    padding: 2rem 42% 2rem clamp(1.5rem, 5vw, 5rem);
+
+    overflow: hidden;
+
+    background: var(--color-crema);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 1rem;
+}
+
+.encabezado h1 {
+    margin: 0;
+
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.encabezado p {
+    color: var(--color-texto-secundario);
+    line-height: 1.6;
+
+    margin: 1rem 0 0;
+}
+
+
+/* ILUSTRACIÓN DEL ENCABEZADO */
+
+.encabezado::after {
+    content: '';
+
+    position: absolute;
+    inset: 0 0 0 58%;
+
+    background: url('/images/portada-servicios.png')
+        right center / contain no-repeat;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   PANEL DE FILTROS
+   ========================= */
+
+.filtros {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: end;
+
+    gap: 1rem;
+
+    margin-block: 1.75rem;
+    padding: 1.25rem;
+
+    background: var(--color-crema);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 0.8rem;
+}
+
+
+/* CAMPOS DE LOS FILTROS */
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.45rem;
+    min-width: 0;
+}
+
+.campo-filtro label,
+.etiqueta-filtro {
+    color: var(--color-cafe);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+/* BUSCADOR REUTILIZABLE */
+
+.campo-filtro app-search-bar {
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+
+/* SELECT DE OFICIOS */
+
+.campo-filtro select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 0.65rem 0.75rem;
+
+    color: var(--color-cafe);
+    background: var(--color-blanco);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 0.5rem;
+
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 400;
+
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.campo-filtro select:focus {
+    border-color: var(--color-mostaza);
+    outline: none;
+
+    box-shadow: 0 0 0 3px rgb(74 44 29 / 8%);
+}
+
+
+/* =========================
+   GRID DE SERVICIOS
+   ========================= */
+
+.tarjetas {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+
+    gap: 1.25rem;
+}
+
+.tarjetas app-service-card {
+    min-width: 0;
+}
+
+
+/* =========================
+   MENSAJES DE ESTADO
+   ========================= */
+
+.mensaje-estado {
+    background: var(--color-blanco);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 0.8rem;
+
+    padding: 3rem 1.5rem;
+
+    text-align: center;
+    color: var(--color-texto-secundario);
+
+    box-sizing: border-box;
+}
+
+.mensaje-estado i {
+    display: block;
+
+    color: var(--color-cafe);
+    font-size: 2rem;
+
+    margin-bottom: 1rem;
+}
+
+.mensaje-estado h4 {
+    color: var(--color-cafe);
+
+    font-size: 1.2rem;
+    font-weight: 700;
+
+    margin-bottom: 0.5rem;
+}
+
+.mensaje-estado p {
+    margin: 0;
+}
+
+.sin-resultados {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================
+   DISEÑO RESPONSIVE
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .filtros {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .campo-filtro:first-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .filtros {
+        grid-template-columns: 1fr;
+
+        padding: 1rem;
+    }
+
+    .campo-filtro:first-child {
+        grid-column: auto;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .catalogo {
+        width: calc(100% - 1.5rem);
+    }
+
+    .encabezado {
+        padding: 1.5rem 1.25rem 10rem;
+    }
+
+    .encabezado::after {
+        inset: auto 0 0;
+
+        height: 9rem;
+
+        background-position: center bottom;
+    }
+
+}

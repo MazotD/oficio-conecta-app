@@ -1,0 +1,62 @@
+<app-header />
+<main>
+  <header class="presentacion">
+    <h1>Opiniones y calificaciones</h1>
+    <p>Conoce la experiencia de quienes contrataron servicios de oficios locales.</p>
+  </header>
+  @if (cargando()) {
+    <p role="status">Cargando opiniones…</p>
+  } @else if (error()) {
+    <p role="alert">{{ error() }} <button (click)="cargar()">Reintentar</button></p>
+  } @else if (!total()) {
+    <p role="status">Todavía no hay opiniones disponibles.</p>
+  } @else {
+    <section class="resumen" aria-labelledby="estadisticas">
+      <div>
+        <h2 id="estadisticas">Estadísticas generales</h2>
+        <p class="promedio"><i class="fa-solid fa-star" aria-hidden="true"></i>
+          {{ promedio() | number:'1.1-1' }} <small>/ 5</small></p>
+        <p>{{ total() }} {{ total() === 1 ? 'reseña publicada' : 'reseñas publicadas' }}</p>
+      </div>
+      <ul aria-label="Distribución de las calificaciones">
+        @for (grupo of distribucion(); track grupo.nota) {
+          <li>
+            <span>{{ grupo.nota }} {{ grupo.nota === 1 ? 'estrella' : 'estrellas' }}</span>
+            <span class="barra" aria-hidden="true"><span [style.width.%]="grupo.porcentaje"></span></span>
+            <span>{{ grupo.cantidad }} ({{ grupo.porcentaje | number:'1.0-1' }} %)</span>
+          </li>
+        }
+      </ul>
+    </section>
+    <section aria-labelledby="opiniones">
+      <h2 id="opiniones">Reseñas de servicios</h2>
+      <div class="filtros">
+        <app-search-bar placeholder="Buscar usuario, servicio o reseña…" (searchText)="busqueda.set($event)" />
+        <label>Calificación
+          <select #nota (change)="calificacion.set(nota.value)">
+            <option value="">Todas</option>
+            @for (n of escala; track n) { <option [value]="n">{{ n }} de 5</option> }
+          </select>
+        </label>
+        <label>Recomendación
+          <select #tipo (change)="recomendacion.set(tipo.value)">
+            <option value="">Todas</option><option value="si">Recomienda</option><option value="no">No recomienda</option>
+          </select>
+        </label>
+      </div>
+      <p class="contador" role="status">Resultados: {{ visibles().length }}</p>
+      <div class="tarjetas">
+        @for (fila of visibles(); track fila.resena.id) {
+          <app-info-card [titulo]="fila.resena.titulo" [etiqueta]="fila.solicitud?.servicio ?? ''">
+            <p class="nota"><span aria-hidden="true">@for (n of escala; track n) {<i [class]="(6 - n) <= fila.resena.calificacion ? 'fa-solid fa-star' : 'fa-regular fa-star'"></i>}</span>
+              {{ fila.resena.calificacion }} de 5</p>
+            <p class="comentario">{{ fila.resena.comentario }}</p>
+            <dl><dt>Usuario</dt><dd>{{ fila.solicitud?.autor }}</dd><dt>Profesional</dt><dd>{{ fila.solicitud?.profesional }}</dd></dl>
+            <footer><span>{{ fila.resena.recomienda ? 'Recomienda el servicio' : 'No recomienda el servicio' }}</span>
+              <time [attr.datetime]="fila.resena.fechaPublicacion">{{ fila.resena.fechaPublicacion }}</time></footer>
+          </app-info-card>
+        } @empty { <p>No se encontraron opiniones con esos filtros.</p> }
+      </div>
+    </section>
+  }
+</main>

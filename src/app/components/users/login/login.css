@@ -1,0 +1,407 @@
+/* DISTRIBUCIÓN GENERAL */
+
+.pagina-login {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  min-height: 100dvh;
+}
+
+
+/* =========================
+   PANEL IZQUIERDO
+   ========================= */
+
+.panel-presentacion {
+  background: var(--color-cafe);
+  color: var(--color-blanco);
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 2.5rem;
+  box-sizing: border-box;
+}
+
+
+/* BOTÓN REGRESAR */
+
+.boton-regresar {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+
+  color: var(--color-blanco);
+  text-decoration: none;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 0.65rem;
+
+  transition: transform 0.2s ease,
+              background 0.2s ease;
+}
+
+.boton-regresar:hover {
+  background: rgb(255 255 255 / 10%);
+  transform: translateX(-4px);
+}
+
+
+/* CONTENIDO DE PRESENTACIÓN */
+
+.contenido-presentacion {
+  width: 100%;
+  max-width: 480px;
+
+  margin: auto;
+  padding-block: 2rem;
+}
+
+
+/* LOGO */
+
+.marca-login {
+  display: flex;
+  align-items: center;
+
+  gap: 0.75rem;
+
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.marca-login img {
+  object-fit: contain;
+}
+
+
+/* TÍTULO Y DESCRIPCIÓN */
+
+.contenido-presentacion h2 {
+  margin: 1.75rem 0 1rem;
+
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 750;
+
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.contenido-presentacion p {
+  color: rgb(255 255 255 / 75%);
+
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+
+/* ILUSTRACIÓN */
+
+.imagen-presentacion {
+  display: block;
+
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+
+  margin: 1.5rem auto 0;
+}
+
+.frase-inferior {
+  margin: 0;
+
+  color: rgb(255 255 255 / 65%);
+
+  font-size: 0.9rem;
+}
+
+
+/* =========================
+   PANEL DERECHO
+   ========================= */
+
+.panel-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-crema);
+
+  padding: 3rem 2rem;
+  box-sizing: border-box;
+}
+
+.contenedor-formulario {
+  width: 100%;
+  max-width: 420px;
+}
+
+
+/* ENCABEZADO DEL FORMULARIO */
+
+.encabezado-login {
+  margin-bottom: 2.5rem;
+}
+
+.etiqueta-login {
+  display: inline-block;
+
+  background: var(--color-mostaza);
+  color: var(--color-cafe);
+
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.encabezado-login h1 {
+  margin: 1rem 0 0.5rem;
+
+  color: var(--color-cafe);
+
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 750;
+
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.encabezado-login p {
+  color: var(--color-texto-secundario);
+
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+
+/* =========================
+   FORMULARIO
+   ========================= */
+
+.formulario-login {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.75rem;
+}
+
+mat-form-field {
+  width: 100%;
+
+  --mat-form-field-outlined-focus-outline-color:
+    var(--color-cafe);
+
+  --mat-form-field-outlined-focus-label-text-color:
+    var(--color-cafe);
+}
+
+.icono-campo {
+  color: var(--color-texto-secundario);
+
+  margin-left: 1rem;
+  margin-right: 0.65rem;
+}
+
+
+/* MENSAJE DE ERROR */
+
+.mensaje-error {
+  display: flex;
+  align-items: center;
+
+  gap: 0.65rem;
+
+  background: #fce8e6;
+  color: #a12622;
+
+  border: 1px solid #efc2be;
+  border-radius: 0.65rem;
+
+  padding: 0.85rem 1rem;
+
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+
+/* =========================
+   BOTONES
+   ========================= */
+
+.boton-login,
+.boton-registro {
+  width: 100%;
+  min-height: 3.4rem;
+
+  border-radius: 0.65rem;
+
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+
+/* INICIAR SESIÓN */
+
+.boton-login {
+  --mat-button-filled-container-color:
+    var(--color-mostaza);
+
+  --mat-button-filled-label-text-color:
+    var(--color-cafe);
+
+  --mat-button-filled-container-shape: 0.65rem;
+}
+
+.boton-login i {
+  margin-inline: 0.4rem;
+}
+
+
+/* REGISTRARSE */
+
+.boton-registro {
+  --mat-button-outlined-outline-color:
+    var(--color-cafe);
+
+  --mat-button-outlined-label-text-color:
+    var(--color-cafe);
+
+  --mat-button-outlined-container-shape: 0.65rem;
+
+  background: var(--color-blanco);
+}
+
+.boton-registro i {
+  margin-right: 0.65rem;
+}
+
+.boton-registro[aria-disabled="true"] {
+  cursor: default;
+}
+
+
+/* ANIMACIÓN DE ELEVACIÓN */
+
+.boton-login:not(:disabled):hover,
+.boton-registro:not([aria-disabled="true"]):hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 4px 8px rgb(74 44 29 / 12%);
+}
+
+.boton-login:not(:disabled):active,
+.boton-registro:not([aria-disabled="true"]):active {
+  transform: translateY(0);
+
+  box-shadow: none;
+}
+
+
+/* =========================
+   SEPARADOR
+   ========================= */
+
+.separador {
+  display: flex;
+  align-items: center;
+
+  gap: 1rem;
+  margin: 1.75rem 0;
+
+  color: var(--color-texto-secundario);
+
+  font-size: 0.9rem;
+}
+
+.separador::before,
+.separador::after {
+  content: '';
+
+  flex: 1;
+
+  height: 1px;
+
+  background: var(--color-borde);
+}
+
+
+/* REGISTRO */
+
+.seccion-registro {
+  text-align: center;
+}
+
+.seccion-registro p {
+  color: var(--color-texto-secundario);
+
+  margin: 0 0 1rem;
+}
+
+
+/* =========================
+   DISEÑO RESPONSIVE
+   ========================= */
+
+@media (max-width: 850px) {
+
+  .pagina-login {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .panel-presentacion {
+    padding: 1.5rem;
+  }
+
+  .contenido-presentacion {
+    margin: 1.5rem auto 0;
+    padding: 0;
+  }
+
+  .marca-login {
+    font-size: 1.4rem;
+  }
+
+  .contenido-presentacion h2,
+  .contenido-presentacion p,
+  .imagen-presentacion,
+  .frase-inferior {
+    display: none;
+  }
+
+  .panel-formulario {
+    padding: 3rem 1.5rem;
+  }
+
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .boton-regresar,
+  .boton-login,
+  .boton-registro {
+    transition: none;
+  }
+
+  .boton-regresar:hover,
+  .boton-login:not(:disabled):hover,
+  .boton-registro:not([aria-disabled="true"]):hover {
+    transform: none;
+  }
+
+}

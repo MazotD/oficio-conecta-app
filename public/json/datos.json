@@ -1,0 +1,364 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "usuarioId": 1,
+      "nombre": "Instalación de ventilador de techo",
+      "descripcion": "Instalo el ventilador que ya tienes en casa, ajusto las aspas y compruebo que funcionen todas las velocidades.",
+      "precio": 25,
+      "disponible": true,
+      "fechaRegistro": "2026-12-04"
+    },
+    {
+      "id": 2,
+      "usuarioId": 3,
+      "nombre": "Reparación de fugas de agua",
+      "descripcion": "Reviso la fuga debajo del lavamanos o fregadero. El precio incluye el ajuste de las conexiones y la prueba de agua.",
+      "precio": 20,
+      "disponible": true,
+      "fechaRegistro": "2026-12-04"
+    },
+    {
+      "usuarioId": 5,
+      "nombre": "Reparación de sillas de madera",
+      "descripcion": "Refuerzo las uniones y ajusto las patas de una silla para que vuelva a quedar firme. Precio por silla.",
+      "precio": 15,
+      "disponible": true,
+      "fechaRegistro": "2026-12-04",
+      "id": 3
+    },
+    {
+      "id": 4,
+      "usuarioId": 5,
+      "nombre": "Limpieza de cocina",
+      "descripcion": "Limpio el mesón, el fregadero, la superficie de la cocina y el exterior de los gabinetes.",
+      "precio": 30,
+      "disponible": true,
+      "fechaRegistro": "2026-12-04"
+    },
+    {
+      "id": 5,
+      "usuarioId": 7,
+      "nombre": "Resane de paredes interiores",
+      "descripcion": "Relleno agujeros de clavos y pequeñas grietas. Lijo la superficie para dejarla lista para pintar.",
+      "precio": 35,
+      "disponible": true,
+      "fechaRegistro": "2026-12-04"
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "cedula": "0900000011",
+      "contrasena": "123456",
+      "nombre": "José",
+      "apellido": "Mendoza",
+      "correo": "jose@example.com",
+      "telefono": "0990000011",
+      "ubicacion": "Guayaquil",
+      "imagenPerfil": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgF7tSpdEXpBly64KuUKQcQHU2wPiAB1SeeWv-8EfyYzpgDcEju8s083M&s=10",
+      "activo": true,
+      "fechaRegistro": "2026-12-01",
+      "descripcionProfesional": "Electricista especializado en instalaciones y mantenimiento eléctrico residencial.",
+      "oficioId": 1,
+      "horarioAtencion": "Lunes a sábado de 08:00 a 18:00",
+      "aniosExperiencia": 8,
+      "disponibilidad": true,
+      "sectoresAtencion": [
+        "Alborada",
+        "Sauces",
+        "Garzota"
+      ],
+      "certificaciones": [
+        "Técnico en instalaciones eléctricas"
+      ]
+    },
+    {
+      "id": 3,
+      "cedula": "0900000013",
+      "contrasena": "123456",
+      "nombre": "Luis",
+      "apellido": "Vera",
+      "correo": "luis@example.com",
+      "telefono": "0990000013",
+      "ubicacion": "Durán",
+      "imagenPerfil": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVV2Q7XzS5SzH70j4U25RYJlMWYw-pDCbT2Kdb1sjcFb8kTMmfuFmEBNDZtxItju0mXXyLyuhfqL2qY1PPLC5aI18-idOy2EmqTzTe-qk&s=10",
+      "activo": true,
+      "fechaRegistro": "2026-12-01",
+      "descripcionProfesional": "Especialista en reparación de fugas e instalación de tuberías y griferías.",
+      "oficioId": 2,
+      "horarioAtencion": "Lunes a sábado de 08:00 a 17:00",
+      "aniosExperiencia": 6,
+      "disponibilidad": true,
+      "sectoresAtencion": [
+        "Durán",
+        "Guayaquil"
+      ],
+      "certificaciones": [
+        "Instalaciones sanitarias"
+      ]
+    },
+    {
+      "cedula": "0900000015",
+      "contrasena": "123",
+      "nombre": "María",
+      "apellido": "Castro",
+      "correo": "maria@example.com",
+      "telefono": "0990000015",
+      "ubicacion": "Daule",
+      "imagenPerfil": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3ytjF8At9VC9Ku8hTIZZYvjgZtb6PX_F2cpFOLqfniZBR0Jf5ur68i3k&s=10",
+      "activo": true,
+      "fechaRegistro": "2026-12-02",
+      "id": 5,
+      "descripcionProfesional": "Profesional especializada en limpieza de hogares, oficinas y espacios comerciales.",
+      "oficioId": 1,
+      "horarioAtencion": "Lunes a sábado de 07:00 a 16:00",
+      "aniosExperiencia": 5,
+      "disponibilidad": true,
+      "sectoresAtencion": [
+        "Alborada",
+        "Urdesa",
+        "Kennedy"
+      ],
+      "certificaciones": [
+        "Limpieza y desinfección de espacios"
+      ]
+    },
+    {
+      "id": 7,
+      "cedula": "0900000017",
+      "contrasena": "123456",
+      "nombre": "Pedro",
+      "apellido": "Ramírez",
+      "correo": "pedro@example.com",
+      "telefono": "0990000017",
+      "ubicacion": "Samborondón",
+      "imagenPerfil": "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRkv45OljfG58VBMbJJlyCx26YPQ8eke-bxFUvWmxt6bmOZrcalCcf0ngF6Fa7U0zZaKf2CG--fkLA-DY0",
+      "activo": true,
+      "fechaRegistro": "2026-12-03",
+      "descripcionProfesional": "Albañil con experiencia en remodelaciones, reparación de paredes y acabados.",
+      "oficioId": 5,
+      "horarioAtencion": "Lunes a sábado de 07:00 a 17:00",
+      "aniosExperiencia": 12,
+      "disponibilidad": true,
+      "sectoresAtencion": [
+        "Samborondón",
+        "Daule"
+      ],
+      "certificaciones": []
+    },
+    {
+      "cedula": "0900040001",
+      "contrasena": "123456",
+      "nombre": "Samuel",
+      "apellido": "De Luque",
+      "correo": "samuel@example.com",
+      "telefono": "0990000001",
+      "ubicacion": "Guayaquil",
+      "imagenPerfil": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhU1wN24q4FZhDcpG0V7wMLLpAxhZtZlg80hcUUkvKqTTq8SnVKYQHBeJ2gpo1iAIcjnt_NHU2LsSor-8Z54d9DuwUXvLjDY79qFe8vg&s=10",
+      "activo": true,
+      "fechaRegistro": "2026-12-05",
+      "id": 8
+    },
+    {
+      "cedula": "0900004015",
+      "contrasena": "123",
+      "nombre": "Sam",
+      "apellido": "arte",
+      "correo": "marie@example.com",
+      "telefono": "0990000015",
+      "ubicacion": "Guayaquil",
+      "imagenPerfil": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_yoOBXtgO7xZDPQ7zxJeMuNWONajyOSpEez5ECLYKRQ&s=10",
+      "activo": true,
+      "fechaRegistro": "2026-12-06",
+      "id": 12
+    }
+  ],
+  "oficios": [
+    {
+      "id": 1,
+      "nombre": "Electricidad",
+      "descripcion": "Instalación, mantenimiento y reparación de sistemas eléctricos.",
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombre": "Gasfitería",
+      "descripcion": "Instalación y reparación de tuberías, griferías y sistemas de agua.",
+      "activo": true
+    },
+    {
+      "id": 3,
+      "nombre": "Carpintería",
+      "descripcion": "Fabricación, instalación y reparación de muebles y estructuras de madera.",
+      "activo": true
+    },
+    {
+      "id": 4,
+      "nombre": "Limpieza",
+      "descripcion": "Limpieza y mantenimiento de hogares, oficinas y establecimientos.",
+      "activo": true
+    },
+    {
+      "id": 5,
+      "nombre": "Albañilería",
+      "descripcion": "Construcción, remodelación y reparación de estructuras y edificaciones.",
+      "activo": true
+    },
+    {
+      "id": 6,
+      "nombre": "Pintura",
+      "descripcion": "Pintura de interiores, exteriores y acabados decorativos.",
+      "activo": true
+    }
+  ],
+  "requests": [
+    {
+      "usuarioId": "5",
+      "servicioId": "2",
+      "descripcion": "sdddddddddddddddddddddddddddddddd",
+      "ubicacion": "SUBURBIO",
+      "fechaSolicitud": "2026-12-05",
+      "fechaServicio": "2026-12-24",
+      "estado": "Completada",
+      "id": 1,
+      "nombreCliente": "María Castro",
+      "nombreServicio": "Reparación de fugas de agua",
+      "nombreProfesional": "Luis Vera"
+    },
+    {
+      "usuarioId": "5",
+      "servicioId": "5",
+      "descripcion": "sssssssssssssssss",
+      "ubicacion": "Nobol",
+      "fechaSolicitud": "2026-12-05",
+      "fechaServicio": "2026-12-06",
+      "estado": "Completada",
+      "id": 3,
+      "nombreCliente": "María Castro",
+      "nombreServicio": "Resane de paredes interiores",
+      "nombreProfesional": "Pedro Ramírez"
+    },
+    {
+      "id": 5,
+      "usuarioId": "5",
+      "servicioId": "1",
+      "descripcion": "Demostración académica: instalación de un ventilador de techo.",
+      "ubicacion": "Guayaquil",
+      "fechaSolicitud": "2026-12-04",
+      "fechaServicio": "2026-12-05",
+      "estado": "Completada"
+    },
+    {
+      "id": 6,
+      "usuarioId": "7",
+      "servicioId": "2",
+      "descripcion": "Demostración académica: reparación de una fuga de agua.",
+      "ubicacion": "Guayaquil",
+      "fechaSolicitud": "2026-12-04",
+      "fechaServicio": "2026-12-05",
+      "estado": "Completada"
+    },
+    {
+      "id": 7,
+      "usuarioId": "1",
+      "servicioId": "4",
+      "descripcion": "Demostración académica: limpieza de cocina para practicar el registro de reseñas.",
+      "ubicacion": "Guayaquil",
+      "fechaSolicitud": "2026-12-05",
+      "fechaServicio": "2026-12-06",
+      "estado": "Completada"
+    },
+    {
+      "usuarioId": "1",
+      "servicioId": "2",
+      "descripcion": "trabajo de electricidad",
+      "ubicacion": "alborada",
+      "fechaSolicitud": "2026-12-06",
+      "fechaServicio": "2027-11-12",
+      "estado": "Completada",
+      "id": 8,
+      "nombreCliente": "Luis Vera",
+      "nombreServicio": "Reparación de fugas de agua",
+      "nombreProfesional": "Luis Vera"
+    },
+    {
+      "usuarioId": "1",
+      "servicioId": "4",
+      "descripcion": "Limpieza profunda a cocina de 9 m cuadrados",
+      "ubicacion": "SUBURBIO",
+      "fechaSolicitud": "2026-12-07",
+      "fechaServicio": "2026-12-19",
+      "estado": "Completada",
+      "id": 9
+    },
+    {
+      "usuarioId": "12",
+      "servicioId": "2",
+      "descripcion": "Reparar tuberia de baños de hotel de lujo",
+      "ubicacion": "guayaquil",
+      "fechaSolicitud": "2026-12-07",
+      "fechaServicio": "2026-12-27",
+      "estado": "Completada",
+      "id": 10
+    },
+    {
+      "usuarioId": "7",
+      "servicioId": "5",
+      "descripcion": "Contracto para resanar casa de 3 pisos en remodelación.",
+      "ubicacion": "guayaquil",
+      "fechaSolicitud": "2026-12-07",
+      "fechaServicio": "2026-12-25",
+      "estado": "Completada",
+      "id": 11
+    },
+    {
+      "usuarioId": "12",
+      "servicioId": "1",
+      "descripcion": "Instalacion de vestiladores en centro de salud numero 12 y en centro de salud numero 14. de 30 pulgadas",
+      "ubicacion": "SUBURBIO",
+      "fechaSolicitud": "2026-12-07",
+      "fechaServicio": "2026-12-28",
+      "estado": "Completada",
+      "id": 12
+    }
+  ],
+  "reviews": [
+    {
+      "solicitudId": "9",
+      "titulo": "Limpieza de cocina - Mendoza",
+      "calificacion": 4,
+      "comentario": "Muy buen servicio, pero el trabajador pasaba mucho tiempo hablando.",
+      "recomienda": false,
+      "fechaPublicacion": "2026-12-06",
+      "id": 1
+    },
+    {
+      "solicitudId": "10",
+      "titulo": "Reparacion de fugas - Arte",
+      "calificacion": 1,
+      "comentario": "El trabajo estuvo decente, pero luego de ese dia se desaparecieron cosas de mi  casa y suele venir gente a vigilar mi casa. Es muy preocupante que este tipo de gente este en la plataforma,",
+      "recomienda": false,
+      "fechaPublicacion": "2026-12-06",
+      "id": 2
+    },
+    {
+      "solicitudId": "5",
+      "titulo": "Instalacion",
+      "calificacion": 5,
+      "comentario": "Muy rico aire y servicio.",
+      "recomienda": true,
+      "fechaPublicacion": "2026-12-06",
+      "id": 3
+    },
+    {
+      "solicitudId": "3",
+      "titulo": "Reseña",
+      "calificacion": 5,
+      "comentario": "muy muy muy bueno",
+      "recomienda": true,
+      "fechaPublicacion": "2026-12-06",
+      "id": 4
+    }
+  ]
+}

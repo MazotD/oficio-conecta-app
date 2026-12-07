@@ -1,0 +1,625 @@
+<form id="userForm"
+      [formGroup]="formUser"
+      (ngSubmit)="save()">
+
+  <!-- =========================
+       INFORMACIÓN PERSONAL
+       ========================= -->
+
+  <h5 class="titulo-seccion">
+
+    <i class="fa-solid fa-user"></i>
+
+    Información personal
+
+  </h5>
+
+  <div class="row">
+
+    <!-- CÉDULA -->
+
+    <div class="col-md-6 mb-3">
+
+      <label for="cedula" class="form-label">
+        Cédula *
+      </label>
+
+      @let cedula = formUser.get('cedula');
+
+      <input
+        id="cedula"
+        type="text"
+        class="form-control"
+        formControlName="cedula"
+        inputmode="numeric"
+        maxlength="10"
+        placeholder="Ingrese su cédula"
+        [class.is-invalid]="cedula?.touched && cedula?.invalid"
+      />
+
+      @if (cedula?.touched && cedula?.invalid) {
+
+        <div class="invalid-feedback">
+
+          @if (cedula?.hasError('required')) {
+            La cédula es requerida.
+          } @else if (cedula?.hasError('pattern')) {
+            La cédula debe contener 10 dígitos.
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- TELÉFONO -->
+
+    <div class="col-md-6 mb-3">
+
+      <label for="telefono" class="form-label">
+        Teléfono *
+      </label>
+
+      @let telefono = formUser.get('telefono');
+
+      <input
+        id="telefono"
+        type="text"
+        class="form-control"
+        formControlName="telefono"
+        inputmode="tel"
+        maxlength="10"
+        placeholder="Ingrese su teléfono"
+        [class.is-invalid]="telefono?.touched && telefono?.invalid"
+      />
+
+      @if (telefono?.touched && telefono?.invalid) {
+
+        <div class="invalid-feedback">
+
+          @if (telefono?.hasError('required')) {
+            El teléfono es requerido.
+          } @else if (telefono?.hasError('pattern')) {
+            El teléfono debe contener 10 dígitos.
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- NOMBRE -->
+
+    <div class="col-md-6 mb-3">
+
+      <label for="nombre" class="form-label">
+        Nombre *
+      </label>
+
+      @let nombre = formUser.get('nombre');
+
+      <input
+        id="nombre"
+        type="text"
+        class="form-control"
+        formControlName="nombre"
+        placeholder="Ingrese su nombre"
+        [class.is-invalid]="nombre?.touched && nombre?.invalid"
+      />
+
+      @if (nombre?.touched && nombre?.invalid) {
+
+        <div class="invalid-feedback">
+
+          @if (nombre?.hasError('required')) {
+            El nombre es requerido.
+          } @else if (nombre?.hasError('minlength')) {
+            Debe contener al menos 2 caracteres.
+          } @else if (nombre?.hasError('maxlength')) {
+            No debe superar los 50 caracteres.
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- APELLIDO -->
+
+    <div class="col-md-6 mb-3">
+
+      <label for="apellido" class="form-label">
+        Apellido *
+      </label>
+
+      @let apellido = formUser.get('apellido');
+
+      <input
+        id="apellido"
+        type="text"
+        class="form-control"
+        formControlName="apellido"
+        placeholder="Ingrese su apellido"
+        [class.is-invalid]="apellido?.touched && apellido?.invalid"
+      />
+
+      @if (apellido?.touched && apellido?.invalid) {
+
+        <div class="invalid-feedback">
+
+          @if (apellido?.hasError('required')) {
+            El apellido es requerido.
+          } @else if (apellido?.hasError('minlength')) {
+            Debe contener al menos 2 caracteres.
+          } @else if (apellido?.hasError('maxlength')) {
+            No debe superar los 50 caracteres.
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- CORREO ELECTRÓNICO -->
+
+    <div class="col-md-6 mb-3">
+
+      <label for="correo" class="form-label">
+        Correo electrónico *
+      </label>
+
+      @let correo = formUser.get('correo');
+
+      <input
+        id="correo"
+        type="email"
+        class="form-control"
+        formControlName="correo"
+        placeholder="ejemplo@correo.com"
+        [class.is-invalid]="correo?.touched && correo?.invalid"
+      />
+
+      @if (correo?.touched && correo?.invalid) {
+
+        <div class="invalid-feedback">
+
+          @if (correo?.hasError('required')) {
+            El correo es requerido.
+          } @else if (correo?.hasError('email')) {
+            Ingrese un correo electrónico válido.
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- CONTRASEÑA -->
+
+    <div class="col-md-6 mb-3">
+
+      <label for="contrasena" class="form-label">
+
+        {{ esCreacion
+            ? 'Contraseña *'
+            : 'Nueva contraseña' }}
+
+      </label>
+
+      @let contrasena = formUser.get('contrasena');
+
+      <div class="input-group has-validation">
+
+        <input
+          id="contrasena"
+          [type]="ocultarContrasena ? 'password' : 'text'"
+          class="form-control"
+          formControlName="contrasena"
+          autocomplete="new-password"
+          placeholder="Ingrese la contraseña"
+          [class.is-invalid]="contrasena?.touched && contrasena?.invalid"
+        />
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="alternarContrasena()"
+          [attr.aria-label]="ocultarContrasena
+            ? 'Mostrar contraseña'
+            : 'Ocultar contraseña'">
+
+          <i
+            class="fa-solid"
+            [class.fa-eye]="ocultarContrasena"
+            [class.fa-eye-slash]="!ocultarContrasena">
+          </i>
+
+        </button>
+
+        @if (contrasena?.touched && contrasena?.invalid) {
+
+          <div class="invalid-feedback">
+            La contraseña es requerida.
+          </div>
+
+        }
+
+      </div>
+
+      @if (!esCreacion) {
+
+        <div class="form-text">
+
+          Deje este campo vacío para conservar
+          la contraseña actual.
+
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- UBICACIÓN -->
+
+    <div class="col-md-6 mb-3">
+
+      <label for="ubicacion" class="form-label">
+        Ubicación *
+      </label>
+
+      @let ubicacion = formUser.get('ubicacion');
+
+      <select
+        id="ubicacion"
+        class="form-select"
+        formControlName="ubicacion"
+        [class.is-invalid]="ubicacion?.touched && ubicacion?.invalid">
+
+        <option value="">Seleccione una ubicación</option>
+
+        <option value="Guayaquil">Guayaquil</option>
+
+        <option value="Durán">Durán</option>
+
+        <option value="Daule">Daule</option>
+
+        <option value="Samborondón">Samborondón</option>
+
+      </select>
+
+      @if (ubicacion?.touched && ubicacion?.invalid) {
+
+        <div class="invalid-feedback">
+          La ubicación es requerida.
+        </div>
+
+      }
+
+    </div>
+
+
+    <!-- IMAGEN DE PERFIL -->
+
+    <div class="col-md-6 mb-3">
+
+      <label for="imagenPerfil" class="form-label">
+        URL de imagen de perfil
+      </label>
+
+      <input
+        id="imagenPerfil"
+        type="url"
+        class="form-control"
+        formControlName="imagenPerfil"
+        placeholder="https://ejemplo.com/foto.jpg"
+      />
+
+      <div class="form-text">
+        Ingrese el enlace de su fotografía (opcional).
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ESTADO DE LA CUENTA -->
+
+  @if (esAdministracion) {
+
+    <div class="form-check form-switch mb-3">
+
+      <input
+        id="activo"
+        type="checkbox"
+        class="form-check-input"
+        formControlName="activo"
+      />
+
+      <label for="activo" class="form-check-label">
+        Cuenta activa
+      </label>
+
+    </div>
+
+  }
+
+
+  <!-- OFRECER SERVICIOS PROFESIONALES -->
+  @if (esCreacion || esPerfil) {
+
+    <div class="opcion-profesional mb-4">
+
+      <div class="form-check">
+
+        <input
+          id="ofreceServicios"
+          type="checkbox"
+          class="form-check-input"
+          formControlName="ofreceServicios"
+          (change)="changeProfessional()"
+        />
+
+        <label
+          for="ofreceServicios"
+          class="form-check-label fw-semibold">
+
+          Quiero ofrecer servicios profesionales
+
+        </label>
+
+      </div>
+
+      <p class="descripcion-opcion">
+
+        Activa esta opción para registrar tu oficio
+        y ofrecer servicios a otros usuarios.
+
+      </p>
+
+    </div>
+
+  }
+
+
+  <!-- =========================
+       INFORMACIÓN PROFESIONAL
+       ========================= -->
+
+  @if (esProfesional) {
+
+    <div formGroupName="profesional"
+         class="seccion-profesional">
+
+      <h5 class="titulo-seccion">
+
+        <i class="fa-solid fa-briefcase"></i>
+
+        Información profesional
+
+      </h5>
+
+
+      <div class="row">
+
+        <!-- OFICIO -->
+
+        <div class="col-md-6 mb-3">
+
+          <label for="oficioId" class="form-label">
+            Oficio *
+          </label>
+
+          @let oficioId =
+            formUser.get('profesional.oficioId');
+
+          <select
+            id="oficioId"
+            class="form-select"
+            formControlName="oficioId"
+            [class.is-invalid]="oficioId?.touched && oficioId?.invalid">
+
+            <option [ngValue]="null">
+              Seleccione un oficio
+            </option>
+
+            @for (oficio of oficios; track oficio.id) {
+
+              <option [ngValue]="oficio.id">
+                {{ oficio.nombre }}
+              </option>
+
+            }
+
+          </select>
+
+          @if (oficioId?.touched && oficioId?.invalid) {
+
+            <div class="invalid-feedback">
+              Debe seleccionar un oficio.
+            </div>
+
+          }
+
+        </div>
+
+
+        <!-- AÑOS DE EXPERIENCIA -->
+
+        <div class="col-md-6 mb-3">
+
+          <label for="aniosExperiencia" class="form-label">
+            Años de experiencia
+          </label>
+
+          @let experiencia =
+            formUser.get('profesional.aniosExperiencia');
+
+          <input
+            id="aniosExperiencia"
+            type="number"
+            class="form-control"
+            formControlName="aniosExperiencia"
+            min="0"
+            step="1"
+            placeholder="Ej. 5"
+            [class.is-invalid]="experiencia?.touched && experiencia?.invalid"
+          />
+
+          @if (experiencia?.touched && experiencia?.invalid) {
+
+            <div class="invalid-feedback">
+
+              @if (experiencia?.hasError('min')) {
+
+                No puede ingresar un número negativo.
+
+              } @else if (experiencia?.hasError('pattern')) {
+
+                Ingrese un número entero.
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+
+        <!-- DESCRIPCIÓN PROFESIONAL -->
+
+        <div class="col-12 mb-3">
+
+          <label for="descripcionProfesional"
+                 class="form-label">
+
+            Descripción profesional
+
+          </label>
+
+          @let descripcion =
+            formUser.get('profesional.descripcionProfesional');
+
+          <textarea
+            id="descripcionProfesional"
+            class="form-control"
+            formControlName="descripcionProfesional"
+            rows="3"
+            placeholder="Describe tu experiencia y los trabajos que realizas"
+            [class.is-invalid]="descripcion?.touched && descripcion?.invalid">
+          </textarea>
+
+          @if (descripcion?.touched && descripcion?.invalid) {
+
+            <div class="invalid-feedback">
+              La descripción no debe superar los 500 caracteres.
+            </div>
+
+          }
+
+        </div>
+
+
+        <!-- HORARIO DE ATENCIÓN -->
+
+        <div class="col-12 mb-3">
+
+          <label for="horarioAtencion"
+                 class="form-label">
+
+            Horario de atención
+
+          </label>
+
+          <input
+            id="horarioAtencion"
+            type="text"
+            class="form-control"
+            formControlName="horarioAtencion"
+            placeholder="Lunes a viernes de 08:00 a 17:00"
+          />
+
+        </div>
+
+
+        <!-- SECTORES DE ATENCIÓN -->
+
+        <div class="col-md-6 mb-3">
+
+          <label for="sectoresAtencion"
+                 class="form-label">
+
+            Sectores de atención
+
+          </label>
+
+          <textarea
+            id="sectoresAtencion"
+            class="form-control"
+            formControlName="sectoresAtencion"
+            rows="3"
+            placeholder="Alborada, Sauces, Garzota">
+          </textarea>
+
+          <div class="form-text">
+            Separe los sectores por comas.
+          </div>
+
+        </div>
+
+
+        <!-- CERTIFICACIONES -->
+
+        <div class="col-md-6 mb-3">
+
+          <label for="certificaciones"
+                 class="form-label">
+
+            Certificaciones
+
+          </label>
+
+          <textarea
+            id="certificaciones"
+            class="form-control"
+            formControlName="certificaciones"
+            rows="3"
+            placeholder="Técnico en instalaciones eléctricas">
+          </textarea>
+
+          <div class="form-text">
+            Separe las certificaciones por comas.
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- DISPONIBILIDAD -->
+      <div class="form-check form-switch mb-3">
+        <input
+          id="disponibilidad"
+          type="checkbox"
+          class="form-check-input"
+          formControlName="disponibilidad"
+        />
+        <label for="disponibilidad" class="form-check-label">Disponible para trabajar</label>
+      </div>
+    </div>
+  }
+  <p class="nota-formulario">
+    Los campos marcados con (*) son obligatorios.
+  </p>
+</form>

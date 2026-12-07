@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none">
+  <ellipse cx="322" cy="270" rx="258" ry="214" fill="#F8F2E8" />
+  <circle cx="512" cy="104" r="29" fill="#E0A526" opacity=".72" />
+  <circle cx="105" cy="152" r="8" fill="#C78E19" />
+  <path d="M105 204c12-24 48-24 60 0" stroke="#DDD1C3" stroke-width="3" stroke-linecap="round" />
+  <path d="m535 180 6 13 14 2-10 9 3 14-13-7-12 7 2-14-10-9 14-2 6-13Z" fill="#E0A526" opacity=".82" />
+  <ellipse cx="322" cy="465" rx="236" ry="22" fill="#E2D3BF" />
+
+  <!-- Gasfitero con su llave de trabajo -->
+  <g>
+    <path d="M121 309c1-25 18-43 42-43s41 18 42 43l7 91h-98l7-91Z" fill="#A66D45" />
+    <path d="m130 381-3 64h27l13-63m15 0 12 63h27l-4-64" fill="#4A2C1D" />
+    <path d="M124 442h32l-2 12h-42c1-7 5-11 12-12Zm53 0h31c7 0 11 4 12 12h-42l-1-12Z" fill="#6B625A" />
+    <path d="M138 212c0-23 12-38 31-38s31 15 31 38v27c0 22-13 37-31 37s-31-15-31-37v-27Z" fill="#D99B6C" />
+    <path d="M135 214c1-29 14-45 37-45 19 0 33 14 35 36-12-2-20-10-25-18-8 10-24 17-47 18Z" fill="#4A2C1D" />
+    <path d="M150 232h1m32 0h1" stroke="#4A2C1D" stroke-width="4" stroke-linecap="round" />
+    <path d="M157 250c7 6 15 6 22 0" stroke="#4A2C1D" stroke-width="3" stroke-linecap="round" />
+    <path d="m130 286-28 34m86-39 27 32" stroke="#D99B6C" stroke-width="15" stroke-linecap="round" />
+    <path d="m101 316-13 24" stroke="#4A2C1D" stroke-width="6" stroke-linecap="round" />
+    <path d="m82 334 15 8m-18-1 14 8m-8-24 17 8" stroke="#4A2C1D" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M150 292h25v74h-25z" fill="#EFE2CF" opacity=".9" />
+    <path d="M162 293v72" stroke="#4A2C1D" stroke-width="3" />
+    <path d="M164 310h8" stroke="#4A2C1D" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Profesional de construcción con casco -->
+  <g>
+    <path d="M254 307c3-34 26-57 63-57s60 23 63 57l8 88H246l8-88Z" fill="#E0A526" />
+    <path d="m267 377-3 72h34l15-68m18 0 15 68h34l-4-72" fill="#4A2C1D" />
+    <path d="M263 446h36l-2 13h-45c1-8 5-12 11-13Zm68 0h34c7 0 11 4 12 13h-45l-1-13Z" fill="#6B625A" />
+    <path d="M281 182c0-30 15-49 39-49s39 19 39 49v32c0 28-16 47-39 47s-39-19-39-47v-32Z" fill="#D99B6C" />
+    <path d="M274 183c2-34 18-55 47-55 27 0 43 19 45 53l-8 4c-12-7-20-16-25-28-13 14-32 23-59 26Z" fill="#4A2C1D" />
+    <path d="M273 166c5-34 23-53 51-53 29 0 47 19 52 53h-13c-8-21-21-31-39-31s-31 10-39 31h-12Z" fill="#E0A526" stroke="#4A2C1D" stroke-width="4" stroke-linejoin="round" />
+    <path d="M265 165h70c8 0 14 5 14 12v3h-98v-3c0-7 6-12 14-12Z" fill="#E0A526" stroke="#4A2C1D" stroke-width="4" stroke-linejoin="round" />
+    <path d="M297 204h1m43 0h1" stroke="#4A2C1D" stroke-width="4.5" stroke-linecap="round" />
+    <path d="M306 224c8 7 18 7 26 0" stroke="#4A2C1D" stroke-width="3.5" stroke-linecap="round" />
+    <path d="m260 287-29 41m121-42 29 39" stroke="#D99B6C" stroke-width="17" stroke-linecap="round" />
+    <path d="M224 325h-18m158-4 19 12" stroke="#4A2C1D" stroke-width="7" stroke-linecap="round" />
+    <path d="m201 317-15 16m16-5-11 18m173-25 15 13m-15-5 13 18" stroke="#4A2C1D" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M294 286h52v83h-52z" fill="#EFE2CF" />
+    <path d="M320 289v78" stroke="#4A2C1D" stroke-width="3" />
+    <path d="M302 309h11m14 0h11" stroke="#4A2C1D" stroke-width="3" stroke-linecap="round" />
+    <path d="M319 259v20m-8-10h16" stroke="#4A2C1D" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Profesional de limpieza con escoba y delantal -->
+  <g>
+    <path d="M426 308c1-26 18-44 42-44s41 18 42 44l8 92h-100l8-92Z" fill="#EFE2CF" stroke="#DDD1C3" stroke-width="2" />
+    <path d="m437 382-2 63h27l11-62m17 0 11 62h27l-3-63" fill="#6B625A" />
+    <path d="M433 442h31l-1 12h-41c1-7 4-11 11-12Zm57 0h30c7 0 11 4 12 12h-41l-1-12Z" fill="#4A2C1D" />
+    <path d="M438 210c0-23 12-38 30-38s30 15 30 38v26c0 22-12 36-30 36s-30-14-30-36v-26Z" fill="#D99B6C" />
+    <path d="M436 208c3-28 16-42 35-42 18 0 31 12 35 38-12-1-21-7-29-17-8 11-21 18-41 21Z" fill="#4A2C1D" />
+    <path d="M452 230h1m31 0h1" stroke="#4A2C1D" stroke-width="4" stroke-linecap="round" />
+    <path d="M458 248c7 6 14 6 21 0" stroke="#4A2C1D" stroke-width="3" stroke-linecap="round" />
+    <path d="m435 285-20 37m89-39 25 38" stroke="#D99B6C" stroke-width="15" stroke-linecap="round" />
+    <path d="M417 318h-3m95-1 18 20" stroke="#4A2C1D" stroke-width="6" stroke-linecap="round" />
+    <path d="m531 337 5 94m-13-2h27l-4 15h-20l-3-13Z" stroke="#4A2C1D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M445 288h42l-5 83h-32l-5-83Z" fill="#A66D45" />
+    <path d="M466 291v76" stroke="#EFE2CF" stroke-width="3" />
+    <path d="M450 306h11m12 0h9" stroke="#EFE2CF" stroke-width="3" stroke-linecap="round" />
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<section>
+    <h1>Gestion de servicios</h1>
+
+    <label for="buscar-servicio">Buscar por servicio o profesional</label>
+
+    <div class="fila-busqueda">
+    <app-search-bar
+        placeholder="Buscar servicio o profesional..."
+        (searchText)="search($event)"
+    />
+
+    <button
+        type="button"
+        matButton="filled"
+        (click)="abrirFormulario()"
+        [disabled]="estadoCarga() !== '' || eliminandoId() !== null">
+        Nuevo servicio
+    </button>
+    </div>
+
+    @if (mensaje()) {
+    <p role="status">{{ mensaje() }}</p>
+    }
+
+    @if (estadoCarga()) {
+    <p role="status">{{ estadoCarga() }}</p>
+    } @else {
+    <table>
+        <caption>Servicios registrados</caption>
+
+        <thead>
+            <tr>
+                <th scope="col">Servicio</th>
+                <th scope="col">Profesional</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Disponible</th>
+                <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (servicio of serviciosFiltrados(); track servicio.id) {
+            <tr>
+                <td>{{ servicio.nombre }}</td>
+                <td>{{ servicio.nombreProfesional }}</td>
+                <td>${{ servicio.precio }}</td>
+
+                <td>
+                    <span class="estado-servicio" [class.disponible]="servicio.disponible">
+                        {{ servicio.disponible ? 'Disponible' : 'No disponible' }}
+                    </span>
+                </td>
+
+                <td>
+                    <div class="acciones-servicio">
+                        <button type="button" class="accion editar" title="Editar servicio"
+                            [attr.aria-label]="'Editar ' + servicio.nombre" [disabled]="eliminandoId() !== null"
+                            (click)="abrirFormulario(servicio)">
+                            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" class="accion eliminar" title="Eliminar servicio"
+                            [attr.aria-label]="'Eliminar ' + servicio.nombre" [disabled]="eliminandoId() !== null"
+                            (click)="eliminarServicio(servicio)">
+                            <i class="fa-solid" [class.fa-trash]="eliminandoId() !== servicio.id"
+                                [class.fa-spinner]="eliminandoId() === servicio.id"
+                                [class.fa-spin]="eliminandoId() === servicio.id" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            } @empty {
+            <tr>
+                <td colspan="5">
+                    {{ busqueda().trim()
+                    ? 'No se encontraron coincidencias.'
+                    : 'Todavia no hay servicios registrados.' }}
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    }
+</section>

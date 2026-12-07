@@ -1,0 +1,67 @@
+<app-header></app-header>
+<section class="seccion-hero" aria-labelledby="titulo-principal">
+  <div class="contenido-hero">
+    <div class="texto-hero">
+      <span class="etiqueta-hero">Soluciones para el hogar</span>
+
+      <h1 id="titulo-principal">Encuentra profesionales confiables para tu hogar</h1>
+
+      <p class="descripcion-hero">
+        Conecta con electricistas, gasfiteros, albañiles, pintores y personal de limpieza de forma rápida y sencilla.
+      </p>
+
+      <div class="acciones-hero" aria-label="Acciones disponibles próximamente">
+        <a matButton="filled" class="boton-hero boton-principal" routerLink="/servicios">
+          <span>Solicitar servicio</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a matButton="outlined" class="boton-hero boton-secundario" routerLink="/profesionales">
+          Ver profesionales
+        </a>
+      </div>
+    </div>
+
+    <div class="ilustracion-hero">
+      <img
+        src="/images/hero-oficios.svg"
+        alt="Tres profesionales locales: un técnico con casco, un gasfitero con herramienta y una profesional de limpieza."
+        width="640"
+        height="520"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="franja-beneficios" aria-label="Información de la plataforma">
+  <ul class="lista-beneficios">
+    <li>
+      <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+      <span>Perfiles profesionales</span>
+    </li>
+    <li>
+      <i class="fa-solid fa-comments" aria-hidden="true"></i>
+      <span>Contacto directo</span>
+    </li>
+    <li>
+      <i class="fa-solid fa-star" aria-hidden="true"></i>
+      <span>Opiniones y calificaciones</span>
+    </li>
+  </ul>
+</section>
+
+<section class="destacados" aria-labelledby="titulo-destacados">
+  <div class="cabecera-destacados">
+    <h2 id="titulo-destacados">Servicios destacados</h2>
+    <a routerLink="/servicios">Ver todos los servicios</a>
+  </div>
+
+  @if (estadoDestacados()) {
+    <p role="status">{{ estadoDestacados() }}</p>
+  } @else {
+    <div class="lista-destacados">
+      @for (servicio of destacados(); track servicio.id) {
+        <app-service-card [servicio]="servicio"></app-service-card>
+      }
+    </div>
+  }
+</section>

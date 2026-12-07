@@ -1,0 +1,148 @@
+:host {
+  display: block;
+}
+
+.sidebar {
+  width: 250px;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+
+  background: var(--color-cafe);
+  color: var(--color-blanco);
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+/* MARCA */
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  color: var(--color-blanco);
+  text-decoration: none;
+
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.marca img {
+  width: 40px;
+  height: 40px;
+}
+
+.separador {
+  height: 1px;
+  background: rgb(255 255 255 / 20%);
+  margin: 1.5rem 0;
+}
+
+/* TITULO DEL MENÚ */
+
+.titulo-menu {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+/* NAVEGACIÓN */
+
+.navegacion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.navegacion a,
+.parte-inferior a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+
+  padding: 0.9rem 1rem;
+  border-radius: 0.6rem;
+
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-weight: 600;
+
+  transition: background 0.2s ease,
+              transform 0.2s ease;
+}
+
+.navegacion i,
+.parte-inferior i {
+  width: 22px;
+  text-align: center;
+}
+
+/* ANIMACIÓN */
+
+.navegacion a:hover,
+.parte-inferior a:hover {
+  background: rgb(255 255 255 / 10%);
+  transform: translateX(3px);
+}
+
+/* ENLACE SELECCIONADO */
+
+.navegacion .enlace-activo {
+  background: var(--color-mostaza);
+  color: var(--color-cafe);
+}
+
+/* PARTE INFERIOR */
+
+.parte-inferior {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+a[aria-disabled="true"] {
+  cursor: default;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 75px;
+    padding: 1rem 0.65rem;
+  }
+
+  .marca {
+    justify-content: center;
+  }
+
+  .marca span,
+  .titulo-menu,
+  .navegacion span,
+  .parte-inferior span {
+    display: none;
+  }
+
+  .navegacion a,
+  .parte-inferior a {
+    justify-content: center;
+    padding: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navegacion a,
+  .parte-inferior a {
+    transition: none;
+  }
+
+  .navegacion a:hover,
+  .parte-inferior a:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,33 @@
+:host { display: block; color: var(--color-cafe); }
+main { width: calc(100% - 2rem); max-width: var(--ancho-contenido); margin: 1rem auto 3rem; }
+.presentacion, .resumen, .filtros { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--color-borde); border-radius: .85rem; }
+.presentacion { background: var(--color-crema); padding-block: clamp(2rem, 5vw, 4rem); }
+h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; }
+h2 { font-size: 1.45rem; font-weight: 700; }
+.presentacion p, .contador, footer, dt { color: var(--color-texto-secundario); }
+.presentacion p, .resumen p, ul, dd { margin: 0; }
+.resumen, .filtros, .tarjetas { display: grid; gap: 1.25rem; }
+.resumen { margin-block: 1.5rem 2rem; grid-template-columns: 1fr 1.5fr; background: var(--color-blanco); align-items: center; }
+.promedio { font-weight: 700; font-size: 2.5rem; }
+.promedio small { font-size: 1.2rem; }
+.promedio i, .nota span { color: #866015; }
+ul { padding: 0; list-style: none; }
+li { display: grid; grid-template-columns: 4.8rem 1fr 5.5rem; align-items: center; gap: .65rem; margin-block: .35rem; font-size: .95rem; }
+li > :last-child { text-align: right; }
+.barra, .barra span { display: block; height: .6rem; border-radius: 1rem; }
+.barra { background: var(--color-crema); }
+.barra span { background: var(--color-mostaza); }
+.filtros { grid-template-columns: 2fr 1fr 1fr; align-items: end; background: var(--color-blanco); }
+.filtros app-search-bar { max-width: 100%; }
+label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
+select, button { min-height: 44px; padding: .55rem; border: 1px solid var(--color-borde); border-radius: .5rem; background: var(--color-blanco); color: var(--color-cafe); }
+.contador { margin: 1rem 0; font-size: .9rem; }
+.tarjetas { grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); }
+.nota { font-weight: 600; }
+.comentario { white-space: pre-line; line-height: 1.6; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .75rem; margin-top: auto; }
+footer { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; border-top: 1px solid var(--color-borde); padding-top: .75rem; font-size: .9rem; }
+@media (max-width: 700px) {
+  .resumen, .filtros { grid-template-columns: 1fr; }
+  li { gap: .35rem; }
+}

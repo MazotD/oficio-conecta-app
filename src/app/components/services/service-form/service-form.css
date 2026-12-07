@@ -1,0 +1,128 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    max-height: 90dvh;
+    overflow: hidden;
+    background: var(--color-blanco);
+    color: var(--color-cafe);
+}
+
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    background: var(--color-cafe);
+    color: white;
+}
+
+.cabecera h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.cabecera h2::before {
+    display: none;
+}
+
+.cabecera i {
+    color: var(--color-mostaza);
+}
+
+.cerrar {
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: white;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.cerrar:hover {
+    background: rgb(255 255 255 / 12%);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.contenido {
+    min-height: 0;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+}
+
+mat-form-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.fila-completa {
+    grid-column: 1 / -1;
+}
+
+.disponibilidad {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 0.5rem;
+    background: var(--color-crema);
+}
+
+.nota {
+    margin: 1.25rem 0 0;
+    color: var(--color-texto-secundario);
+    font-size: 0.85rem;
+}
+
+.error {
+    margin: 1rem 0 0;
+    color: #a12c27;
+}
+
+.pie {
+    flex-shrink: 0;
+    gap: 0.5rem;
+    padding: 0.9rem 1.4rem;
+    border-top: 1px solid var(--color-borde);
+    background: var(--color-crema);
+}
+
+.guardar {
+    --mat-button-filled-container-color: var(--color-mostaza);
+    --mat-button-filled-label-text-color: var(--color-cafe);
+    --mat-button-filled-container-shape: 0.4rem;
+}
+
+.guardar i {
+    margin-right: 0.35rem;
+}
+
+@media (max-width: 650px) {
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .contenido {
+        padding: 1rem;
+    }
+}

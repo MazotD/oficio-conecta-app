@@ -1,0 +1,163 @@
+
+<app-header />
+
+<main class="catalogo">
+
+  <!-- ENCABEZADO -->
+
+  <header class="encabezado">
+
+    <h1>Servicios</h1>
+
+    <p>
+      ¿Qué necesitas para tu hogar? Ya sea reparar una fuga,
+      instalar un ventilador o encontrar a alguien que trabaje
+      la madera, aquí puedes buscar por oficio, ciudad o sector.
+      Revisa qué incluye cada servicio, consulta su precio y habla
+      directamente con el profesional para contarle lo que necesitas
+      y acordar los detalles.
+    </p>
+
+  </header>
+
+
+  <!-- FILTROS DEL CATÁLOGO -->
+
+  <section class="filtros" aria-label="Filtros de servicios">
+
+    <!-- BUSCAR SERVICIO O PROFESIONAL -->
+
+    <div class="campo-filtro">
+
+      <span class="etiqueta-filtro">
+        Servicio o profesional
+      </span>
+
+      <app-search-bar
+        placeholder="Buscar servicio o profesional..."
+        (searchText)="search($event)"
+      />
+
+    </div>
+
+
+    <!-- FILTRAR POR OFICIO -->
+
+    <div class="campo-filtro">
+
+      <label for="filtroOficio">
+        Oficio
+      </label>
+
+      <select
+        id="filtroOficio"
+        #oficio
+        (change)="oficioElegido.set(oficio.value)">
+
+        <option value="">
+          Todos los oficios
+        </option>
+
+        @for (item of oficios(); track item.id) {
+
+          <option [value]="item.nombre">
+
+            {{ item.nombre }}
+
+          </option>
+
+        }
+
+      </select>
+
+    </div>
+
+
+    <!-- BUSCAR POR UBICACIÓN -->
+
+    <div class="campo-filtro">
+
+      <span class="etiqueta-filtro">
+        Ubicación
+      </span>
+
+      <app-search-bar
+        placeholder="Ciudad o sector..."
+        (searchText)="searchLocation($event)"
+      />
+
+    </div>
+
+  </section>
+
+
+  <!-- ESTADO DE CARGA -->
+
+  @if (cargando()) {
+
+    <p class="mensaje-estado" role="status">
+
+      <i
+        class="fa-solid fa-spinner fa-spin"
+        aria-hidden="true">
+      </i>
+
+      Cargando servicios...
+
+    </p>
+
+  } @else if (error()) {
+
+    <!-- MENSAJE DE ERROR -->
+
+    <p class="mensaje-estado" role="alert">
+
+      <i
+        class="fa-solid fa-circle-exclamation"
+        aria-hidden="true">
+      </i>
+
+      {{ error() }}
+
+    </p>
+
+  } @else {
+
+    <!-- CATÁLOGO DE SERVICIOS -->
+
+    <section
+      class="tarjetas"
+      aria-label="Servicios disponibles">
+
+      @for (servicio of resultados(); track servicio.id) {
+
+        <app-service-card
+          [servicio]="servicio"
+        />
+
+      } @empty {
+
+        <!-- SIN RESULTADOS -->
+
+        <div class="mensaje-estado sin-resultados">
+
+          <i
+            class="fa-solid fa-magnifying-glass"
+            aria-hidden="true">
+          </i>
+
+          <h4>No se encontraron servicios</h4>
+
+          <p>
+            Intenta utilizar otros filtros de búsqueda.
+          </p>
+
+        </div>
+
+      }
+
+    </section>
+
+  }
+
+</main>

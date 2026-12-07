@@ -1,0 +1,41 @@
+.admin-layout {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--color-crema);
+}
+
+.area-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+.barra-admin {
+  min-height: 4.5rem;
+  padding: 0 2rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: var(--color-blanco);
+  border-bottom: 1px solid var(--color-borde);
+
+  color: var(--color-cafe);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.contenido-admin {
+  padding: 2rem;
+}
+
+@media (max-width: 768px) {
+  .contenido-admin {
+    padding: 1rem;
+  }
+
+  .barra-admin {
+    padding: 0 1rem;
+    font-size: 0.95rem;
+  }
+}

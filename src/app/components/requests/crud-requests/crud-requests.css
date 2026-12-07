@@ -1,0 +1,611 @@
+
+/* CONTENEDOR GENERAL */
+
+:host {
+    display: block;
+    padding: 2rem 1rem;
+}
+
+.contenedor-solicitudes {
+    width: 100%;
+    max-width: 78rem;
+    margin: 0 auto;
+    color: var(--color-cafe);
+}
+
+
+/* =========================
+   ENCABEZADO
+   ========================= */
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.encabezado h1 {
+    margin: 0 0 0.5rem;
+
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--color-cafe);
+}
+
+.encabezado p {
+    margin: 0;
+    color: var(--color-texto-secundario);
+    font-size: 0.95rem;
+}
+
+
+/* =========================
+   BOTONES GENERALES
+   ========================= */
+
+.btn-principal,
+.btn-secundario {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 0.65rem;
+    min-height: 44px;
+    padding: 0.65rem 1.25rem;
+
+    border-radius: 0.65rem;
+
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+
+/* BOTÓN PRINCIPAL */
+
+.btn-principal {
+    background: var(--color-mostaza);
+    color: var(--color-cafe);
+    border: 1px solid var(--color-mostaza);
+}
+
+.btn-principal:hover:not(:disabled) {
+    background: var(--color-mostaza-hover);
+    border-color: var(--color-mostaza-hover);
+    transform: translateY(-2px);
+}
+
+.btn-principal:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* BOTÓN SECUNDARIO */
+
+.btn-secundario {
+    background: var(--color-blanco);
+    color: var(--color-cafe);
+    border: 1px solid var(--color-borde);
+}
+
+.btn-secundario:hover {
+    background: var(--color-crema);
+}
+
+
+/* =========================
+   MENSAJES
+   ========================= */
+
+.mensaje {
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+
+    background: var(--color-crema);
+    color: var(--color-cafe);
+
+    border: 1px solid var(--color-borde);
+    border-left: 4px solid var(--color-mostaza);
+    border-radius: 0.6rem;
+
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   FORMULARIO
+   ========================= */
+
+.formulario-contenedor {
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+
+    background: var(--color-blanco);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 0.85rem;
+
+    box-shadow: 0 3px 12px rgb(74 44 29 / 5%);
+}
+
+
+/* ENCABEZADO DEL FORMULARIO */
+
+.formulario-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.formulario-encabezado h2 {
+    margin: 0;
+
+    color: var(--color-cafe);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+
+/* BOTÓN CERRAR */
+
+.btn-cerrar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: var(--color-blanco);
+    color: var(--color-cafe);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 0.45rem;
+
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.btn-cerrar:hover {
+    background: var(--color-crema);
+}
+
+
+/* DISTRIBUCIÓN DEL FORMULARIO */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    color: var(--color-cafe);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+
+/* CAMPOS DEL FORMULARIO */
+
+.campo input,
+.campo select,
+.campo textarea {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0.75rem 0.9rem;
+
+    background: var(--color-blanco);
+    color: var(--color-cafe);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 0.5rem;
+
+    font: inherit;
+    font-size: 0.95rem;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.campo input,
+.campo select {
+    min-height: 44px;
+}
+
+.campo textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: var(--color-texto-secundario);
+    opacity: 0.8;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+
+    border-color: var(--color-mostaza);
+    box-shadow: 0 0 0 3px rgb(74 44 29 / 8%);
+}
+
+
+/* VALIDACIONES DEL FORMULARIO */
+
+.campo input.ng-invalid.ng-touched,
+.campo select.ng-invalid.ng-touched,
+.campo textarea.ng-invalid.ng-touched {
+    border-color: #b53a36;
+}
+
+.campo input.ng-invalid.ng-touched:focus,
+.campo select.ng-invalid.ng-touched:focus,
+.campo textarea.ng-invalid.ng-touched:focus {
+    box-shadow: 0 0 0 3px rgb(181 58 54 / 10%);
+}
+
+
+/* ACCIONES DEL FORMULARIO */
+
+.acciones-formulario {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 0.75rem;
+
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+
+    border-top: 1px solid var(--color-borde);
+}
+
+
+/* =========================
+   CONTENEDOR DE LA TABLA
+   ========================= */
+
+.tabla-contenedor {
+    background: var(--color-blanco);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 0.85rem;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 12px rgb(74 44 29 / 5%);
+}
+
+
+/* ENCABEZADO DE LA TABLA */
+
+.tabla-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.tabla-encabezado h2 {
+    margin: 0 0 0.4rem;
+
+    color: var(--color-cafe);
+
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.tabla-encabezado p {
+    margin: 0;
+
+    color: var(--color-texto-secundario);
+    font-size: 0.9rem;
+}
+
+
+/* =========================
+   BUSCADOR REUTILIZABLE
+   ========================= */
+
+.buscador-solicitudes {
+    display: block;
+
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+}
+
+
+/* =========================
+   TABLA DE SOLICITUDES
+   ========================= */
+
+.tabla-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 950px;
+
+    border-collapse: collapse;
+
+    color: var(--color-cafe);
+    font-size: 0.9rem;
+}
+
+thead {
+    background: var(--color-crema);
+}
+
+th,
+td {
+    padding: 1rem;
+
+    border-bottom: 1px solid var(--color-borde);
+
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+tbody tr:hover {
+    background: var(--color-fondo);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================
+   SELECT DE ESTADO
+   ========================= */
+
+.estado-select {
+    min-width: 125px;
+
+    padding: 0.45rem 0.65rem;
+
+    background: var(--color-crema);
+    color: var(--color-cafe);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 0.4rem;
+
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.estado-select:focus {
+    outline: 2px solid var(--color-mostaza);
+    outline-offset: 1px;
+}
+
+
+/* =========================
+   ACCIONES DE LA TABLA
+   ========================= */
+
+.acciones-tabla {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-editar,
+.btn-eliminar {
+    display: inline-grid;
+    place-items: center;
+
+    width: 2.1rem;
+    height: 2.1rem;
+
+    padding: 0;
+
+    background: var(--color-blanco);
+
+    border: 1px solid var(--color-borde);
+    border-radius: 0.4rem;
+
+    font-size: 0.9rem;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+
+/* EDITAR */
+
+.btn-editar {
+    color: #866015;
+}
+
+.btn-editar:hover {
+    background: var(--color-crema);
+    border-color: var(--color-mostaza);
+}
+
+
+/* ELIMINAR */
+
+.btn-eliminar {
+    color: #a53636;
+}
+
+.btn-eliminar:hover {
+    background: #fce8e6;
+    border-color: #efc2be;
+}
+
+
+/* =========================
+   TABLA SIN RESULTADOS
+   ========================= */
+
+.sin-datos {
+    padding: 3rem 1rem;
+
+    text-align: center;
+    color: var(--color-texto-secundario);
+
+    font-size: 0.95rem;
+}
+
+
+/* PIE DE LA TABLA */
+
+.pie-tabla {
+    padding: 1rem 1.5rem;
+
+    background: var(--color-blanco);
+
+    border-top: 1px solid var(--color-borde);
+
+    color: var(--color-texto-secundario);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* =========================
+   DISEÑO RESPONSIVE
+   ========================= */
+
+@media (max-width: 768px) {
+
+    :host {
+        padding: 1.25rem 0.75rem;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .formulario-contenedor {
+        padding: 1.25rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .tabla-encabezado {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem;
+    }
+
+    .buscador-solicitudes {
+        width: 100%;
+        max-width: none;
+    }
+
+    .pie-tabla {
+        padding: 1rem 1.25rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .formulario-contenedor {
+        padding: 1rem;
+    }
+
+    .acciones-formulario {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .acciones-formulario button {
+        width: 100%;
+    }
+
+    .tabla-encabezado {
+        padding: 1rem;
+    }
+
+}
+
+
+/* =========================
+   ACCESIBILIDAD
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn-principal,
+    .btn-secundario,
+    .btn-editar,
+    .btn-eliminar,
+    .campo input,
+    .campo select,
+    .campo textarea {
+        transition: none;
+    }
+
+    .btn-principal:hover:not(:disabled) {
+        transform: none;
+    }
+
+}

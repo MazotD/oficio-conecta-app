@@ -1,0 +1,260 @@
+<main class="pagina-login">
+
+  <!-- PANEL IZQUIERDO -->
+
+  <section class="panel-presentacion">
+
+    <!-- REGRESAR AL HOME -->
+
+    <a routerLink="/inicio" class="boton-regresar">
+
+      <i class="fa-solid fa-arrow-left"
+         aria-hidden="true"></i>
+
+      <span>Regresar al inicio</span>
+
+    </a>
+
+
+    <!-- PRESENTACIÓN -->
+
+    <div class="contenido-presentacion">
+
+      <div class="marca-login">
+
+        <img
+          src="/images/logo.svg"
+          alt=""
+          width="50"
+          height="50"
+        />
+
+        <span>OficioConecta</span>
+
+      </div>
+
+      <h2>
+        Las soluciones para tu hogar comienzan aquí.
+      </h2>
+
+      <p>
+        Conecta con profesionales locales de manera
+        rápida y sencilla.
+      </p>
+
+      <img
+        class="imagen-presentacion"
+        src="/images/hero-oficios.svg"
+        alt="Profesionales de oficios locales"
+      />
+
+    </div>
+
+    <p class="frase-inferior">
+      Tu hogar, en buenas manos.
+    </p>
+
+  </section>
+
+
+  <!-- PANEL DERECHO -->
+
+  <section class="panel-formulario">
+
+    <div class="contenedor-formulario">
+
+      <!-- ENCABEZADO -->
+
+      <div class="encabezado-login">
+
+        <span class="etiqueta-login">
+          MI CUENTA
+        </span>
+
+        <h1>¡Bienvenido de nuevo!</h1>
+
+        <p>Inicia sesión para continuar.</p>
+
+      </div>
+
+
+      <!-- FORMULARIO -->
+
+      <form
+        [formGroup]="formLogin"
+        (ngSubmit)="login()"
+        class="formulario-login">
+
+      <!-- CÉDULA -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Cédula</mat-label>
+
+        <i
+          matPrefix
+          class="fa-solid fa-id-card icono-campo"
+          aria-hidden="true">
+        </i>
+
+        <input
+          matInput
+          type="text"
+          inputmode="numeric"
+          maxlength="10"
+          autocomplete="username"
+          formControlName="cedula"
+          placeholder="Ingrese su cédula"
+        />
+
+        <mat-error>
+          @if (formLogin.get('cedula')?.hasError('required')) {
+            La cédula es requerida.
+          } @else if (formLogin.get('cedula')?.hasError('pattern')) {
+            La cédula debe tener 10 dígitos.
+          }
+        </mat-error>
+
+      </mat-form-field>
+
+        <!-- CONTRASEÑA -->
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Contraseña</mat-label>
+
+          <i
+            matPrefix
+            class="fa-solid fa-lock icono-campo"
+            aria-hidden="true">
+          </i>
+
+          <input
+            matInput
+            [type]="ocultarContrasena ? 'password' : 'text'"
+            autocomplete="current-password"
+            formControlName="contrasena"
+            placeholder="Ingrese su contraseña"
+          />
+
+
+          <!-- MOSTRAR U OCULTAR CONTRASEÑA -->
+
+          <button
+            matIconButton
+            matSuffix
+            type="button"
+            (click)="alternarContrasena()"
+            [attr.aria-label]="ocultarContrasena
+              ? 'Mostrar contraseña'
+              : 'Ocultar contraseña'">
+
+            <i
+              class="fa-solid"
+              [class.fa-eye]="ocultarContrasena"
+              [class.fa-eye-slash]="!ocultarContrasena"
+              aria-hidden="true">
+            </i>
+
+          </button>
+
+          @let contrasena = formLogin.get('contrasena');
+
+          @if (contrasena?.touched && contrasena?.invalid) {
+
+            <mat-error>
+              La contraseña es requerida.
+            </mat-error>
+
+          }
+
+        </mat-form-field>
+
+
+        <!-- MENSAJE DE ERROR -->
+
+        @if (mensajeError) {
+
+          <div class="mensaje-error" role="alert">
+
+            <i
+              class="fa-solid fa-circle-exclamation"
+              aria-hidden="true">
+            </i>
+
+            <span>{{ mensajeError }}</span>
+
+          </div>
+
+        }
+
+
+        <!-- BOTÓN INICIAR SESIÓN -->
+
+        <button
+          matButton="filled"
+          type="submit"
+          class="boton-login"
+          [disabled]="cargando">
+
+          @if (cargando) {
+
+            <i
+              class="fa-solid fa-spinner fa-spin"
+              aria-hidden="true">
+            </i>
+
+            <span>Ingresando...</span>
+
+          } @else {
+
+            <span>Iniciar sesión</span>
+
+            <i
+              class="fa-solid fa-arrow-right"
+              aria-hidden="true">
+            </i>
+
+          }
+
+        </button>
+
+      </form>
+
+
+      <!-- SEPARADOR -->
+
+      <div class="separador">
+
+        <span>o</span>
+
+      </div>
+
+
+      <!-- REGISTRARSE -->
+
+      <div class="seccion-registro">
+
+        <p>¿Todavía no tienes una cuenta?</p>
+
+        <a
+          matButton="outlined"
+          class="boton-registro"
+          routerLink="/registro">
+
+          <i
+            class="fa-solid fa-user-plus"
+            aria-hidden="true">
+          </i>
+
+          <span>Registrarse</span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>

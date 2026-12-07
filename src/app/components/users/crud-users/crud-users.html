@@ -1,0 +1,374 @@
+
+<section class="gestion-usuarios">
+
+  <!-- ENCABEZADO -->
+
+  <div class="encabezado-pagina mb-4">
+
+    <h2>Gestión de usuarios</h2>
+
+    <p>
+      Consulta y administra los usuarios registrados
+      en OficioConecta.
+    </p>
+
+  </div>
+
+
+  <!-- CONTENEDOR PRINCIPAL -->
+
+  <div class="contenedor-tabla">
+
+    <!-- BUSCADOR Y NUEVO USUARIO -->
+
+    <div class="barra-herramientas">
+
+      <app-search-bar
+        placeholder="Buscar usuario..."
+        (searchText)="search($event)"
+      />
+
+      <button
+        type="button"
+        class="btn boton-nuevo"
+        (click)="openNew()">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Nuevo usuario
+
+      </button>
+
+    </div>
+
+
+    <!-- TABLA DE USUARIOS -->
+
+    <div class="table-responsive">
+
+      <table class="table tabla-usuarios align-middle">
+
+        <thead>
+
+          <tr>
+
+            <th scope="col">Usuario</th>
+            <th scope="col">Correo electrónico</th>
+            <th scope="col">Ubicación</th>
+            <th scope="col">Oficio</th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="text-center">Acciones</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @if (cargando()) {
+
+            <tr>
+
+              <td colspan="6" class="estado-tabla">
+
+                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                Cargando usuarios...
+
+              </td>
+
+            </tr>
+
+          } @else {
+
+            @for (user of usersWithOficio(); track user.id) {
+
+              <tr>
+
+                <!-- USUARIO -->
+
+                <td>
+
+                  <div class="informacion-usuario">
+
+                    @if (user.imagenPerfil) {
+
+                      <img
+                        [src]="user.imagenPerfil"
+                        alt="Foto de perfil"
+                        class="avatar-usuario"
+                      />
+
+                    } @else {
+
+                      <div class="avatar-placeholder">
+
+                        <i class="fa-solid fa-user"></i>
+
+                      </div>
+
+                    }
+
+                    <div>
+
+                      <span class="nombre-usuario">
+
+                        {{ user.nombre }} {{ user.apellido }}
+
+                      </span>
+
+                      <span class="cedula-usuario">
+
+                        {{ user.cedula }}
+
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                </td>
+
+
+                <!-- CORREO ELECTRÓNICO -->
+
+                <td>
+
+                  {{ user.correo }}
+
+                </td>
+
+
+                <!-- UBICACIÓN -->
+
+                <td>
+
+                  {{ user.ubicacion }}
+
+                </td>
+
+
+                <!-- OFICIO -->
+
+                <td>
+
+                  {{ user.oficioNombre }}
+
+                </td>
+
+
+                <!-- ESTADO -->
+
+                <td>
+
+                  @if (user.activo) {
+
+                    <span class="estado activo">
+                      Activo
+                    </span>
+
+                  } @else {
+
+                    <span class="estado inactivo">
+                      Inactivo
+                    </span>
+
+                  }
+
+                </td>
+
+
+                <!-- ACCIONES -->
+
+                <td>
+
+                  <div class="acciones-tabla">
+
+                    <!-- VISUALIZAR -->
+
+                    <button
+                      type="button"
+                      class="btn boton-accion boton-ver"
+                      title="Ver usuario"
+                      aria-label="Ver usuario"
+                      (click)="view(user.id)">
+
+                      <i class="fa-solid fa-eye"></i>
+
+                    </button>
+
+
+                    <!-- EDITAR -->
+
+                    <button
+                      type="button"
+                      class="btn boton-accion boton-editar"
+                      title="Editar usuario"
+                      aria-label="Editar usuario"
+                      (click)="openEdit(user)">
+
+                      <i class="fa-solid fa-pen-to-square"></i>
+
+                    </button>
+
+
+                    <!-- ELIMINAR -->
+
+                    <button
+                      type="button"
+                      class="btn boton-accion boton-eliminar"
+                      title="Eliminar usuario"
+                      aria-label="Eliminar usuario"
+                      (click)="delete(user)">
+
+                      <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+
+                <td colspan="6" class="estado-tabla">
+
+                  <i class="fa-solid fa-users-slash"></i>
+
+                  No se encontraron usuarios.
+
+                </td>
+
+              </tr>
+
+            }
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     MODAL CREAR Y EDITAR
+     ========================= -->
+
+<div
+  class="modal fade"
+  id="userModal"
+  tabindex="-1"
+  aria-labelledby="userModalTitle"
+  aria-hidden="true"
+  #userModalRef>
+
+  <div class="modal-dialog
+              modal-xl
+              modal-dialog-centered
+              modal-dialog-scrollable">
+
+    <div class="modal-content">
+
+
+      <!-- ENCABEZADO DEL MODAL -->
+
+      <div class="modal-header">
+
+        <h5 class="modal-title" id="userModalTitle">
+
+          @if (editingId != null) {
+
+            <i class="fa-solid fa-user-pen"></i>
+
+            Editar usuario
+
+          } @else {
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Nuevo usuario
+
+          }
+
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          aria-label="Cerrar"
+          [disabled]="guardando()"
+          (click)="closeModal()">
+        </button>
+
+      </div>
+
+
+      <!-- CUERPO DEL MODAL -->
+
+      <div class="modal-body">
+
+        <app-user-form
+          [user]="selectedUser"
+          [oficios]="oficios()"
+          [modo]="editingId != null ? 'editar' : 'crear'"
+          (saveUser)="save($event)"
+        />
+
+      </div>
+
+
+      <!-- BOTONES DEL MODAL -->
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="btn boton-cancelar"
+          [disabled]="guardando()"
+          (click)="closeModal()">
+
+          Cancelar
+
+        </button>
+
+        <button
+          type="submit"
+          form="userForm"
+          class="btn boton-guardar"
+          [disabled]="guardando()">
+
+          @if (guardando()) {
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            Guardando...
+
+          } @else {
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            {{ editingId != null
+                ? 'Guardar cambios'
+                : 'Guardar usuario' }}
+
+          }
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,312 @@
+<div class="contenedor-solicitudes">
+
+  <!-- ENCABEZADO -->
+
+  <div class="encabezado">
+    <div>
+      <h1>Solicitudes de servicios</h1>
+      <p>Administra las solicitudes realizadas por los clientes.</p>
+    </div>
+
+    <button class="btn-principal" (click)="abrirFormulario()">
+      <i class="fa-solid fa-plus"></i>
+      Nueva solicitud
+    </button>
+  </div>
+
+
+  <!-- MENSAJES -->
+
+  @if (mensaje()) {
+    <div class="mensaje">
+      {{ mensaje() }}
+    </div>
+  }
+
+  @if (estadoCarga()) {
+    <div class="mensaje">
+      {{ estadoCarga() }}
+    </div>
+  }
+
+
+  <!-- FORMULARIO DE SOLICITUD -->
+
+  @if (mostrarFormulario) {
+
+    <div class="formulario-contenedor">
+
+      <div class="formulario-encabezado">
+        <h2>
+          {{ editandoId ? 'Editar solicitud' : 'Registrar solicitud' }}
+        </h2>
+
+        <button class="btn-cerrar" type="button"
+          (click)="limpiarFormulario()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form #formSolicitud="ngForm" (ngSubmit)="guardarSolicitud()">
+
+        <div class="form-grid">
+
+          <!-- CLIENTE -->
+
+          <div class="campo">
+            <label>Cliente</label>
+
+            <select
+              name="usuarioId"
+              [(ngModel)]="formulario.usuarioId"
+              required>
+
+              <option value="">Seleccione un cliente</option>
+
+              @for (usuario of usuariosActivos(); track usuario.id) {
+                <option [value]="usuario.id">
+                  {{ usuario.nombre }} {{ usuario.apellido }}
+                </option>
+              }
+
+            </select>
+          </div>
+
+
+          <!-- SERVICIO -->
+
+          <div class="campo">
+            <label>Servicio solicitado</label>
+
+            <select
+              name="servicioId"
+              [(ngModel)]="formulario.servicioId"
+              required>
+
+              <option value="">Seleccione un servicio</option>
+
+              @for (servicio of serviciosDisponibles(); track servicio.id) {
+                <option [value]="servicio.id">
+                  {{ servicio.nombre }}
+                </option>
+              }
+
+            </select>
+          </div>
+
+
+          <!-- DESCRIPCIÓN -->
+
+          <div class="campo campo-completo">
+            <label>Descripción de la solicitud</label>
+
+            <textarea
+              name="descripcion"
+              [(ngModel)]="formulario.descripcion"
+              placeholder="Describe el trabajo que necesitas..."
+              rows="3"
+              minlength="10"
+              required>
+            </textarea>
+          </div>
+
+
+          <!-- UBICACIÓN -->
+
+          <div class="campo">
+            <label>Ubicación del servicio</label>
+
+            <input
+              type="text"
+              name="ubicacion"
+              [(ngModel)]="formulario.ubicacion"
+              placeholder="Ej. Guayaquil, Urdesa"
+              required>
+          </div>
+
+
+          <!-- FECHA DEL SERVICIO -->
+
+          <div class="campo">
+            <label>Fecha del servicio</label>
+
+            <input
+              type="date"
+              name="fechaServicio"
+              [(ngModel)]="formulario.fechaServicio"
+              required>
+          </div>
+
+
+          <!-- ESTADO -->
+
+          <div class="campo">
+            <label>Estado de la solicitud</label>
+
+            <select
+              name="estado"
+              [(ngModel)]="formulario.estado"
+              required>
+
+              <option value="Pendiente">Pendiente</option>
+              <option value="Aceptada">Aceptada</option>
+              <option value="Completada">Completada</option>
+              <option value="Cancelada">Cancelada</option>
+
+            </select>
+          </div>
+
+        </div>
+
+
+        <!-- ACCIONES DEL FORMULARIO -->
+
+        <div class="acciones-formulario">
+
+          <button type="button" class="btn-secundario"
+            (click)="limpiarFormulario()">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn-principal"
+            [disabled]="!formSolicitud.valid">
+            <i class="fa-solid fa-floppy-disk"></i>
+            {{ editandoId ? 'Guardar cambios' : 'Registrar solicitud' }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  }
+
+
+  <!-- LISTADO DE SOLICITUDES -->
+
+  <div class="tabla-contenedor">
+
+    <div class="tabla-encabezado">
+
+      <div>
+        <h2>Listado de solicitudes</h2>
+        <p>Consulta y administra las solicitudes registradas.</p>
+      </div>
+
+
+      <!-- BUSCADOR REUTILIZABLE -->
+
+      <app-search-bar
+        class="buscador-solicitudes"
+        placeholder="Buscar cliente, servicio, profesional o estado..."
+        (searchText)="search($event)"
+      />
+
+    </div>
+
+
+    <!-- TABLA -->
+
+    <div class="tabla-scroll">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Servicio</th>
+            <th>Profesional</th>
+            <th>Ubicación</th>
+            <th>Fecha del servicio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (solicitud of solicitudesFiltradas(); track solicitud.id) {
+
+            <tr>
+
+              <td>{{ solicitud.nombreCliente }}</td>
+
+              <td>{{ solicitud.nombreServicio }}</td>
+
+              <td>{{ solicitud.nombreProfesional }}</td>
+
+              <td>{{ solicitud.ubicacion }}</td>
+
+              <td>{{ solicitud.fechaServicio }}</td>
+
+
+              <!-- CAMBIAR ESTADO -->
+
+              <td>
+                <select
+                  class="estado-select"
+                  [value]="solicitud.estado"
+                  (change)="cambiarEstado(solicitud, $any($event.target).value)">
+
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="Aceptada">Aceptada</option>
+                  <option value="Completada">Completada</option>
+                  <option value="Cancelada">Cancelada</option>
+
+                </select>
+              </td>
+
+
+              <!-- ACCIONES DE LA TABLA -->
+
+              <td>
+                <div class="acciones-tabla">
+
+                  <button class="btn-editar"
+                    title="Editar"
+                    (click)="editarSolicitud(solicitud)">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+
+                  <button class="btn-eliminar"
+                    title="Eliminar"
+                    (click)="eliminarSolicitud(solicitud)">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="7" class="sin-datos">
+
+                {{ busqueda().trim()
+                  ? 'No se encontraron coincidencias.'
+                  : 'No se encontraron solicitudes registradas.' }}
+
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- TOTAL DE SOLICITUDES -->
+
+    <div class="pie-tabla">
+      Total de solicitudes: {{ solicitudesFiltradas().length }}
+    </div>
+
+  </div>
+
+</div>

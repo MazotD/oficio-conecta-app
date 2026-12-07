@@ -1,0 +1,485 @@
+
+<!-- HEADER DE LA PARTE PÚBLICA -->
+
+@if (esVistaPublica) {
+  <app-header></app-header>
+}
+
+
+<section
+  class="detalle-usuario"
+  [class.perfil-publico]="esVistaPublica">
+
+  <!-- ENCABEZADO -->
+
+  <div class="encabezado-pagina mb-4">
+
+    <a
+      [routerLink]="esPerfil
+        ? '/inicio'
+        : esProfesionalPublico
+          ? '/profesionales'
+          : '/administracion/usuarios'"
+      class="btn boton-regresar mb-3">
+
+      <i class="fa-solid fa-arrow-left"></i>
+
+      {{ esPerfil
+          ? 'Volver al inicio'
+          : esProfesionalPublico
+            ? 'Volver a profesionales'
+            : 'Volver a usuarios' }}
+
+    </a>
+
+    <div class="encabezado-acciones">
+
+      <div>
+
+        <h2>
+
+          {{ esPerfil
+              ? 'Mi perfil'
+              : esProfesionalPublico
+                ? 'Perfil profesional'
+                : 'Detalle del usuario' }}
+
+        </h2>
+
+        <p>
+
+          {{ esPerfil
+              ? 'Consulta y actualiza tu información personal.'
+              : esProfesionalPublico
+                ? 'Conoce la experiencia y trayectoria del profesional.'
+                : 'Consulta la información registrada del usuario.' }}
+
+        </p>
+
+      </div>
+
+      @if (esPerfil && user() && !editando() && !cargando() && !error()) {
+
+        <button
+          type="button"
+          class="btn boton-editar"
+          (click)="openEdit()">
+
+          <i class="fa-solid fa-pen-to-square"></i>
+
+          Editar perfil
+
+        </button>
+
+      }
+
+    </div>
+
+  </div>
+
+
+  <!-- CARGANDO -->
+
+  @if (cargando()) {
+
+    <div class="mensaje-estado">
+
+      <i class="fa-solid fa-spinner fa-spin"></i>
+
+      <p>Cargando información del usuario...</p>
+
+    </div>
+
+  } @else if (error()) {
+
+    <!-- MENSAJE DE ERROR -->
+
+    <div class="mensaje-estado">
+
+      <i class="fa-solid fa-circle-exclamation"></i>
+
+      <p>{{ error() }}</p>
+
+    </div>
+
+  } @else if (user(); as usuario) {
+
+    <!-- MODO EDICIÓN -->
+
+    @if (editando() && esPerfil) {
+
+      <section class="tarjeta-detalle">
+
+        <h5 class="titulo-seccion">
+
+          <i class="fa-solid fa-pen-to-square"></i>
+
+          Editar mi información
+
+        </h5>
+
+        <!-- FORMULARIO REUTILIZABLE -->
+
+        <app-user-form
+          [user]="usuario"
+          [oficios]="oficios()"
+          modo="perfil"
+          (saveUser)="save($event)"
+        />
+
+        <!-- BOTONES DEL FORMULARIO -->
+
+        <div class="acciones-formulario">
+
+          <button
+            type="button"
+            class="btn boton-cancelar"
+            [disabled]="guardando()"
+            (click)="cancelEdit()">
+
+            Cancelar
+
+          </button>
+
+          <button
+            type="submit"
+            form="userForm"
+            class="btn boton-guardar"
+            [disabled]="guardando()">
+
+            @if (guardando()) {
+
+              <i class="fa-solid fa-spinner fa-spin"></i>
+
+              Guardando...
+
+            } @else {
+
+              <i class="fa-solid fa-floppy-disk"></i>
+
+              Guardar cambios
+
+            }
+
+          </button>
+
+        </div>
+
+      </section>
+
+    } @else {
+
+      <!-- INFORMACIÓN PERSONAL -->
+
+      <section class="tarjeta-detalle mb-4">
+
+        <!-- PERFIL DEL USUARIO -->
+
+        <div class="perfil-usuario">
+
+          @if (usuario.imagenPerfil) {
+
+            <img
+              [src]="usuario.imagenPerfil"
+              alt="Foto de perfil"
+              class="avatar-usuario"
+            />
+
+          } @else {
+
+            <div class="avatar-placeholder">
+
+              <i class="fa-solid fa-user"></i>
+
+            </div>
+
+          }
+
+          <div class="datos-perfil">
+
+            <h3>
+
+              {{ usuario.nombre }} {{ usuario.apellido }}
+
+            </h3>
+
+            <p>{{ oficioNombre() }}</p>
+
+            @if (usuario.activo) {
+
+              <span class="estado activo">
+                Cuenta activa
+              </span>
+
+            } @else {
+
+              <span class="estado inactivo">
+                Cuenta inactiva
+              </span>
+
+            }
+
+          </div>
+
+        </div>
+
+
+        <!-- DATOS PERSONALES -->
+
+        <h5 class="titulo-seccion">
+
+          <i class="fa-solid fa-user"></i>
+
+          Información personal
+
+        </h5>
+
+        <div class="row">
+
+          <div class="col-md-6 dato">
+
+            <span class="etiqueta-dato">Cédula</span>
+
+            <p>{{ usuario.cedula }}</p>
+
+          </div>
+
+          <div class="col-md-6 dato">
+
+            <span class="etiqueta-dato">Correo electrónico</span>
+
+            <p>{{ usuario.correo }}</p>
+
+          </div>
+
+          <div class="col-md-6 dato">
+
+            <span class="etiqueta-dato">Teléfono</span>
+
+            <p>{{ usuario.telefono }}</p>
+
+          </div>
+
+          <div class="col-md-6 dato">
+
+            <span class="etiqueta-dato">Ubicación</span>
+
+            <p>{{ usuario.ubicacion }}</p>
+
+          </div>
+
+          <div class="col-md-6 dato">
+
+            <span class="etiqueta-dato">Fecha de registro</span>
+
+            <p>
+
+              {{ usuario.fechaRegistro | date:'dd/MM/yyyy' }}
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- INFORMACIÓN PROFESIONAL -->
+
+      @if (esProfesional()) {
+
+        <section class="tarjeta-detalle">
+
+          <h5 class="titulo-seccion">
+
+            <i class="fa-solid fa-briefcase"></i>
+
+            Información profesional
+
+          </h5>
+
+          <div class="row">
+
+            <!-- OFICIO -->
+
+            <div class="col-md-6 dato">
+
+              <span class="etiqueta-dato">Oficio</span>
+
+              <p>{{ oficioNombre() }}</p>
+
+            </div>
+
+
+            <!-- EXPERIENCIA -->
+
+            <div class="col-md-6 dato">
+
+              <span class="etiqueta-dato">
+
+                Años de experiencia
+
+              </span>
+
+              <p>
+
+                @if (usuario.aniosExperiencia != null) {
+
+                  {{ usuario.aniosExperiencia }} años
+
+                } @else {
+
+                  No especificado
+
+                }
+
+              </p>
+
+            </div>
+
+
+            <!-- DISPONIBILIDAD -->
+
+            <div class="col-md-6 dato">
+
+              <span class="etiqueta-dato">
+
+                Disponibilidad
+
+              </span>
+
+              @if (usuario.disponibilidad === true) {
+
+                <span class="estado activo">
+                  Disponible
+                </span>
+
+              } @else if (usuario.disponibilidad === false) {
+
+                <span class="estado inactivo">
+                  No disponible
+                </span>
+
+              } @else {
+
+                <p>No especificada</p>
+
+              }
+
+            </div>
+
+
+            <!-- HORARIO DE ATENCIÓN -->
+
+            <div class="col-md-6 dato">
+
+              <span class="etiqueta-dato">
+
+                Horario de atención
+
+              </span>
+
+              <p>
+
+                {{ usuario.horarioAtencion || 'No especificado' }}
+
+              </p>
+
+            </div>
+
+
+            <!-- DESCRIPCIÓN PROFESIONAL -->
+
+            <div class="col-12 dato">
+
+              <span class="etiqueta-dato">
+
+                Descripción profesional
+
+              </span>
+
+              <p>
+
+                {{ usuario.descripcionProfesional || 'Sin descripción' }}
+
+              </p>
+
+            </div>
+
+
+            <!-- SECTORES DE ATENCIÓN -->
+
+            <div class="col-12 dato">
+
+              <span class="etiqueta-dato">
+
+                Sectores de atención
+
+              </span>
+
+              <div class="lista-sectores">
+
+                @for (sector of usuario.sectoresAtencion ?? []; track $index) {
+
+                  <span class="sector">
+
+                    {{ sector }}
+
+                  </span>
+
+                } @empty {
+
+                  <p>No especificados</p>
+
+                }
+
+              </div>
+
+            </div>
+
+
+            <!-- CERTIFICACIONES -->
+
+            <div class="col-12 dato">
+
+              <span class="etiqueta-dato">
+
+                Certificaciones
+
+              </span>
+
+              <div class="lista-certificaciones">
+
+                @for (certificacion of usuario.certificaciones ?? []; track $index) {
+
+                  <div class="certificacion">
+
+                    <i class="fa-solid fa-certificate"></i>
+
+                    <span>{{ certificacion }}</span>
+
+                  </div>
+
+                } @empty {
+
+                  <p>No registra certificaciones</p>
+
+                }
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      }
+
+    }
+
+  }
+
+</section>
+

@@ -1,0 +1,52 @@
+<aside class="sidebar">
+  <!-- MARCA -->
+  <a class="marca" routerLink="/administracion/inicio">
+    <img src="/images/logo.svg" alt="Logo" />
+    <span>OficioConecta</span>
+  </a>
+  <div class="separador"></div>
+  <p class="titulo-menu">ADMINISTRACIÓN</p>
+  <nav class="navegacion">
+    <a
+      routerLink="/administracion/inicio"
+      routerLinkActive="enlace-activo"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <i class="fa-solid fa-house"></i>
+      <span>Inicio</span>
+    </a>
+
+    <a
+      routerLink="/administracion/usuarios"
+      routerLinkActive="enlace-activo">
+      <i class="fa-solid fa-users"></i>
+      <span>Usuarios</span>
+    </a>
+
+    <a
+      routerLink="/administracion/servicios"
+      routerLinkActive="enlace-activo">
+      <i class="fa-solid fa-screwdriver-wrench"></i>
+      <span>Servicios</span>
+    </a>
+
+    <a routerLink="/administracion/solicitudes" routerLinkActive="enlace-activo">
+
+      <i class="fa-solid fa-clipboard-list"></i>
+      <span>Solicitudes</span>
+
+    </a>
+
+    <a routerLink="/administracion/resenas" routerLinkActive="enlace-activo" ariaCurrentWhenActive="page" aria-label="Reseñas">
+      <i class="fa-solid fa-star"></i>
+      <span>Reseñas</span>
+    </a>
+
+  </nav>
+
+  <div class="parte-inferior">
+    <a routerLink="/inicio">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Volver a la web</span>
+    </a>
+  </div>
+</aside>

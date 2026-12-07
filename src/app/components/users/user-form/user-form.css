@@ -1,0 +1,187 @@
+/* FORMULARIO */
+
+:host {
+  display: block;
+  color: var(--color-cafe);
+}
+
+
+/* TÍTULOS DE LAS SECCIONES */
+
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  color: var(--color-cafe);
+
+  font-size: 1.15rem;
+  font-weight: 700;
+
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.titulo-seccion i {
+  color: var(--color-mostaza-hover);
+}
+
+
+/* ETIQUETAS */
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-cafe);
+}
+
+
+/* CAMPOS DEL FORMULARIO */
+
+.form-control,
+.form-select {
+  min-height: 44px;
+
+  border-color: var(--color-borde);
+  border-radius: 0.5rem;
+
+  color: var(--color-cafe);
+
+  font-size: 0.95rem;
+}
+
+.form-control::placeholder {
+  color: #9a918a;
+  font-size: 0.9rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-mostaza-hover);
+
+  box-shadow: 0 0 0 0.2rem rgb(74 44 29 / 8%);
+}
+
+textarea.form-control {
+  resize: vertical;
+}
+
+
+/* MENSAJES DE VALIDACIÓN */
+
+.invalid-feedback {
+  font-size: 0.8rem;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--bs-danger);
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+  border-color: var(--bs-danger);
+
+  box-shadow: 0 0 0 0.2rem rgb(220 53 69 / 12%);
+}
+
+
+/* TEXTOS DE AYUDA */
+
+.form-text {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+}
+
+
+/* CHECKBOX Y SWITCH */
+
+.form-check-input {
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  background-color: var(--color-cafe);
+  border-color: var(--color-cafe);
+}
+
+.form-check-input:focus {
+  border-color: var(--color-mostaza);
+
+  box-shadow: 0 0 0 0.2rem rgb(74 44 29 / 10%);
+}
+
+.form-check-label {
+  color: var(--color-cafe);
+  font-size: 0.95rem;
+
+  cursor: pointer;
+}
+
+
+/* OPCIÓN PARA OFRECER SERVICIOS */
+
+.opcion-profesional {
+  background: var(--color-crema);
+
+  border: 1px solid var(--color-borde);
+  border-radius: 0.75rem;
+
+  padding: 1rem 1.25rem;
+}
+
+.descripcion-opcion {
+  color: var(--color-texto-secundario);
+
+  font-size: 0.85rem;
+
+  margin: 0.5rem 0 0 1.5rem;
+
+  line-height: 1.6;
+}
+
+
+/* INFORMACIÓN PROFESIONAL */
+
+.seccion-profesional {
+  margin-top: 1.5rem;
+
+  animation: aparecer 0.25s ease;
+}
+
+@keyframes aparecer {
+
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* NOTA INFERIOR */
+
+.nota-formulario {
+  color: var(--color-texto-secundario);
+  font-size: 0.8rem;
+
+  margin: 1rem 0 0;
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .seccion-profesional {
+    animation: none;
+  }
+
+}
