@@ -11,8 +11,8 @@ import { Oficio } from '../models/Oficio';
 })
 export class UsersJson {
 
-  private usersUrl = 'http://127.0.0.1:3000/users';
-  private oficiosUrl = 'http://127.0.0.1:3000/oficios';
+  private usersUrl = 'https://oficio-conecta-app.onrender.com/users';
+  private oficiosUrl = 'https://oficio-conecta-app.onrender.com/oficios';
 
   constructor(private http: HttpClient) {}
 

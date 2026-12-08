@@ -10,7 +10,7 @@ import { User } from '../models/User';
     providedIn: 'root',
 })
 export class ServicesJson {
-      private apiUrl = 'http://127.0.0.1:3000';
+      private apiUrl = 'https://oficio-conecta-app.onrender.com';
 
     constructor(private http: HttpClient) { }
 

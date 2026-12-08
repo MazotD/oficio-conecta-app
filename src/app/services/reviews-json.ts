@@ -89,7 +89,7 @@ export function buscarResena(
 @Injectable({ providedIn: 'root' })
 export class ReviewsJson {
 
-  private readonly baseUrl = 'http://localhost:3000';
+  private readonly baseUrl = 'https://oficio-conecta-app.onrender.com';
   private readonly url = `${this.baseUrl}/reviews`;
   private readonly http = inject(HttpClient);
 

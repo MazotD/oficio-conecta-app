@@ -10,7 +10,7 @@ import { SolicitudServicio } from '../models/Request';
 })
 export class RequestsJson {
 
-    private apiUrl = 'http://127.0.0.1:3000/requests';
+    private apiUrl = 'https://oficio-conecta-app.onrender.com/requests';
 
     constructor(private http: HttpClient) { }
 
